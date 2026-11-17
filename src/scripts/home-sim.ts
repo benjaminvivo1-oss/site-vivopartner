@@ -1,13 +1,16 @@
 /**
  * Simulateur de l'accueil : mêmes formules et mêmes libellés que la maquette (renderVals()).
- * Montants arrondis à l'euro, nombres entiers.
+ * Tous les chiffres affichés sont arrondis : montants mensuels à la centaine d'euros, montant annuel
+ * au millier (calculé à partir du montant mensuel arrondi, pour rester cohérent), nombres entiers.
+ * Valeurs de départ prudentes (identiques à celles du HTML) : environ 4 000 € par mois.
  */
 import { bindAll, onAll } from './bind';
 
 const section = document.getElementById('simulateur');
 if (section) {
-  const s = { simCalls: 20, simMiss: 35, simValue: 4000, simHours: 10, simQuotes: 6 };
+  const s = { simCalls: 10, simMiss: 15, simValue: 2500, simHours: 5, simQuotes: 4 };
   const eur = (n: number) => Math.round(n).toLocaleString('fr-FR') + ' €';
+  const roundTo = (n: number, step: number) => Math.round(n / step) * step;
 
   const render = () => {
     const jobsMonth = s.simCalls * 4.33 * (s.simMiss / 100) * 0.6 * 0.7 * 0.3;
@@ -18,6 +21,7 @@ if (section) {
     const jyRaw = (jobsMonth + quotesMonth) * 12;
     const jy = cy + qy;
     const phRaw = s.simHours * 4.33;
+    const monthlyRounded = roundTo(monthly, 100);
     bindAll(section, {
       ...s,
       simQuotesLabel: s.simQuotes + ' devis',
@@ -26,12 +30,12 @@ if (section) {
       simMissLabel: s.simMiss + ' %',
       simValueLabel: eur(s.simValue),
       simHoursLabel: s.simHours + ' h',
-      simMonthly: eur(monthly),
-      simYearly: eur(monthly * 12),
+      simMonthly: eur(monthlyRounded),
+      simYearly: eur(roundTo(monthlyRounded * 12, 1000)),
       simJobsYear: jyRaw > 0 && jy < 1 ? 'moins de 1 chantier' : jy + (jy > 1 ? ' chantiers' : ' chantier'),
       simCallsYear: cy + (cy > 1 ? ' chantiers' : ' chantier'),
       simPaperHours: Math.round(phRaw) + ' h',
-      simPaperValue: eur(phRaw * 40),
+      simPaperValue: eur(roundTo(phRaw * 40, 100)),
     });
   };
 

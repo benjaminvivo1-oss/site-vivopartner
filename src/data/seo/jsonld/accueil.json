@@ -5,8 +5,8 @@
       "@type": "WebPage",
       "@id": "https://vivopartner.com/#webpage",
       "url": "https://vivopartner.com/",
-      "name": "Partenaire digital du BTP à Carcassonne | Vivo Partner",
-      "description": "Vivo Partner accompagne le BTP, de Carcassonne à toute la France : application sur mesure, réceptionniste IA, référencement local. Audit gratuit.",
+      "name": "Application de gestion sur mesure pour le BTP à Carcassonne | Vivo Partner",
+      "description": "Aplomb réunit devis, factures, relances, appels et administratif dans une application 100 % adaptée à votre entreprise du BTP. Audit gratuit de 30 minutes.",
       "inLanguage": "fr-FR",
       "isPartOf": {
         "@id": "https://vivopartner.com/#site"
@@ -14,7 +14,7 @@
       "about": {
         "@id": "https://vivopartner.com/#org"
       },
-      "dateModified": "2026-10-28",
+      "dateModified": "2026-11-17",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://vivopartner.com/assets/og-vivo-partner.jpg",

@@ -14,8 +14,8 @@ import { SERVICE_OPTIONS } from '../data/services';
   <div>
     {SERVICE_OPTIONS.map((o) => (
       <label>
-        <input type="checkbox" name="service" value={o} />
-        <span>{o}</span>
+        <input type="checkbox" name="service" value={o.value} />
+        <span>{o.label}</span>
       </label>
     ))}
   </div>

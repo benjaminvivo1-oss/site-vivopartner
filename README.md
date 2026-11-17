@@ -62,7 +62,7 @@ src/
 
 **Fidélité** : le balisage des sections a été converti automatiquement depuis les maquettes, styles en ligne compris (source de vérité des valeurs), avec les mêmes règles d'espacement que le moteur de la maquette. Seuls changent : les `role="button"` devenus de vrais `<a href>` (navigation) ou `<button>`, les états interactifs (`{{ … }}`) reliés au JavaScript par des attributs `data-bind` / `data-on-*`, et les chemins d'images. Le balisage converti est exclu de Prettier (`.prettierignore`) : le reformater pourrait changer les espaces affichés.
 
-Tout le texte est dans le HTML généré, y compris les 6 réponses de la FAQ de l'accueil (`<details>`) et les 13 de `/faq/`. Le JavaScript ne sert qu'aux menus, aux simulateurs, au carrousel et à la démo d'appel de la réceptionniste, et aux formulaires.
+Tout le texte est dans le HTML généré, y compris les 8 réponses de la FAQ de l’accueil (`<details>`) et les 15 de `/faq/`. Le JavaScript ne sert qu'aux menus, aux simulateurs, au carrousel et à la démo d'appel de la réceptionniste, et aux formulaires.
 
 ## Modifier le contenu
 
@@ -214,7 +214,7 @@ Avec « réduire les animations » (réglage du système), tout s'affiche direct
 Faites le 28 octobre 2026 sur la version construite :
 
 - **Fidélité** : comparaison pixel à pixel avec la maquette sur les 9 pages, à 1 440 et 390 px (voir ci-dessus).
-- **SEO** : sur les 9 pages, titre, description, canonical et og:image identiques à `seo/pages.json` ; les 2 blocs JSON-LD identiques aux fichiers du handoff ; un seul `<h1>`, pas de saut de niveau ; aucun lien interne cassé ; FAQ de `/faq/` = FAQPage (13 questions).
+- **SEO** : sur les 9 pages, titre, description, canonical et og:image identiques à `seo/pages.json` ; les 2 blocs JSON-LD identiques aux fichiers du handoff ; un seul `<h1>`, pas de saut de niveau ; aucun lien interne cassé ; FAQ de `/faq/` = FAQPage (15 questions depuis le 17/11/2026).
 - **Code** : HTML sans erreur (html-validate, règles recommandées), `astro check` 0 erreur, CSP conforme.
 - **Fonctions** : 37 tests de bout en bout (menu Services et menu mobile, Échap, page en cours, défilement vers les leviers, FAQ, 3 simulateurs, carrousel et démo d'appel complète, formulaires : erreurs, envoi, confirmation, panne d'envoi, sans JavaScript) ; fonction de contact testée avec Brevo simulé.
 - **Lighthouse mobile** (serveur local sans compression) : performance 94 à 97, bonnes pratiques 100, SEO 100. CLS 0, temps de blocage 0 ms.
