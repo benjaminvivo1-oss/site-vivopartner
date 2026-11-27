@@ -4,10 +4,11 @@ node_modules
 public
 package-lock.json
 docs
+tools/src
 
-# Balisage converti depuis les maquettes v3 (styles en ligne, espaces significatifs) : ne pas reformater.
-src/components/home
-src/components/pages
-src/components/legal
+# Pages générées depuis la maquette (tools/convert.mjs) : ne pas reformater.
+src/pages
+src/components/gen
+src/scripts/mounts.gen.js
 src/styles
-src/data/seo
+src/data

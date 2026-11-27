@@ -1,0 +1,24 @@
+---
+// Fichier généré par tools/convert.mjs depuis la maquette : ne pas modifier à la main.
+import Header from "../../../components/Header.astro";
+import Famille from "../../../components/gen/Famille.astro";
+import CtaBanner from "../../../components/gen/CtaBanner.astro";
+import Footer from "../../../components/gen/Footer.astro";
+import Base from "../../../layouts/Base.astro";
+const __props = { ...{}, ...Astro.props };
+class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState() {} }
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+const v = new Component(__props).renderVals() || {};
+---
+<Base route="/aplomb/gestion-administrative-btp/" page="FamilleAdministratif">
+<div class="site" style="font-family: 'Inter', system-ui, sans-serif; color: #101828">
+
+<Header active="modules" />
+<Famille famille="admin" />
+<CtaBanner sujet="la gestion administrative BTP" />
+<Footer />
+
+</div>
+</Base>

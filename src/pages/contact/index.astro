@@ -1,0 +1,88 @@
+---
+// Fichier généré par tools/convert.mjs depuis la maquette : ne pas modifier à la main.
+import Header from "../../components/Header.astro";
+import Scene from "../../components/gen/Scene.astro";
+import Footer from "../../components/gen/Footer.astro";
+import Base from "../../layouts/Base.astro";
+const __props = { ...{}, ...Astro.props };
+class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState() {} }
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+const v = new Component(__props).renderVals() || {};
+---
+<Base route="/contact/" page="Contact">
+<div class="site" style="font-family: 'Inter', system-ui, sans-serif; color: #101828">
+
+<Header active="contact" />
+
+<section id="contenu" class="hero">
+  <div class="hero-bg"><Scene fade={true} variant="contact" /></div>
+  <div class="hero-in wrap" style="padding-block: clamp(44px, 6vw, 80px) clamp(130px, 12vw, 170px)">
+    <p class="eyebrow">Contact</p>
+    <h1 class="disp h1">Parlons de votre projet</h1>
+    <p class="lead" style="margin-top: 16px; color: #101828">Réservez votre diagnostic gratuit de 30 minutes ou posez simplement votre question. Basés à Carcassonne (Aude), nous vous rencontrons sur place ou en visio.</p>
+  </div>
+</section>
+
+<section class="wrap" style="position: relative; z-index: 3; margin-top: -110px; padding-bottom: clamp(64px, 8vw, 112px)">
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <form class="card cb-form" style="flex: 1.6 1 560px" aria-labelledby="c-title" autocomplete="on">
+      <div>
+        <h2 id="c-title" class="disp cb-title">Diagnostic gratuit ou simple question</h2>
+        <p class="cb-sub">Les champs marqués d’un <span class="req-star">*</span> sont obligatoires.</p>
+      </div>
+          <div class="cb-grid">
+            <label class="fld" for="c-prenom"><span class="fld-l">Prénom <span class="req-star" aria-hidden="true">*</span></span>
+              <input id="c-prenom" name="prenom" type="text" autocomplete="given-name" autocapitalize="words" required>
+            </label>
+            <label class="fld" for="c-nom"><span class="fld-l">Nom <span class="req-star" aria-hidden="true">*</span></span>
+              <input id="c-nom" name="nom" type="text" autocomplete="family-name" autocapitalize="words" required>
+            </label>
+            <label class="fld" for="c-metier"><span class="fld-l">Métier</span>
+              <input id="c-metier" name="metier" type="text" autocomplete="organization-title" placeholder="Plombier, électricien, maçon…">
+            </label>
+            <label class="fld" for="c-ent"><span class="fld-l">Entreprise</span>
+              <input id="c-ent" name="entreprise" type="text" autocomplete="organization">
+            </label>
+            <label class="fld" for="c-tel"><span class="fld-l">Téléphone <span class="req-star" aria-hidden="true">*</span></span>
+              <input id="c-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
+            </label>
+            <label class="fld" for="c-mail"><span class="fld-l">E-mail <span class="req-star" aria-hidden="true">*</span></span>
+              <input id="c-mail" name="email" type="email" autocomplete="email" inputmode="email" required>
+            </label>
+            <label class="fld cb-full" for="c-msg"><span class="fld-l">Commentaire</span>
+              <textarea id="c-msg" name="commentaire" rows="4" autocomplete="off" placeholder="Je souhaite un diagnostic gratuit, ou ma question : réceptionniste IA, module sur mesure, tarifs…"></textarea>
+            </label>
+          </div>
+      <button type="submit" class="btn btn-or cb-send">Envoyer ma demande
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <p class="cb-note">Vos informations ne servent qu’à vous recontacter. Elles ne sont ni revendues ni partagées. <a href="/confidentialite/">Politique de confidentialité</a></p>
+    </form>
+
+    <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+        <h2 class="disp h3">Nos coordonnées</h2>
+        <a href="mailto:benjamin@vivopartner.com" style="display: flex; gap: 14px; align-items: center; text-decoration: none; font-weight: 600"><span class="ic-or" style="width: 42px; height: 42px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 20px; height: 20px"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></span>benjamin@vivopartner.com</a>
+        <a href="tel:+33640202246" style="display: flex; gap: 14px; align-items: center; text-decoration: none; font-weight: 600"><span class="ic-or" style="width: 42px; height: 42px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 20px; height: 20px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span>06 40 20 22 46</a>
+        <span style="display: flex; gap: 14px; align-items: center; font-weight: 600"><span class="ic-or" style="width: 42px; height: 42px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 20px; height: 20px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>Carcassonne (Aude) · France et pays francophones</span>
+        <p style="font-size: 15px; line-height: 1.6; color: #42526B; padding-top: 14px; border-top: 1px solid #E3E8F0">Zone d’intervention : Carcassonne, Narbonne, Castelnaudary, Limoux, Lézignan-Corbières et toute l’Occitanie, sur place ou en visio. Partout ailleurs en France, à distance.</p>
+        
+      </div>
+      <div class="card faq-link-card">
+        <span class="ic-or" style="width: 42px; height: 42px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span>
+        <span style="flex: 1 1 160px; min-width: 0"><strong>Une question avant de nous écrire ?</strong><span>Tarifs, modules, facture électronique…</span></span>
+        <a href="/faq/" class="btn btn-out btn-sm">Voir la FAQ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Footer />
+
+</div>
+</Base>

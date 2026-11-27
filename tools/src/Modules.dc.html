@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Modules de gestion BTP : devis, facturation, chantier | Aplomb Carcassonne</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aplomb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Source+Serif+4:opsz,wght@8..60,700&amp;display=swap">
+<style>body{margin:0}@font-face{font-family:'Satoshi';src:url(/_blob/e42a570cd13ba47d25e4388511222a36) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:'Satoshi';src:url(/_blob/437e99e13608fec971fbcaba2e28ba4c) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'Satoshi';src:url(/_blob/245b1b9ad3b9cc15d25aa264934fa858) format('woff2');font-weight:900;font-display:swap}</style>
+</helmet>
+<div class="site" style="font-family: 'Inter', system-ui, sans-serif; color: #101828">
+
+<dc-import name="Header" active="modules" hint-size="100%,88px"></dc-import>
+
+<section id="contenu" class="hero">
+  <div class="hero-bg"><dc-import name="Scene" fade="{{ true }}" variant="modules" hint-size="100%,100%"></dc-import></div>
+  <div class="hero-in wrap" style="padding-block: clamp(44px, 6vw, 80px) clamp(48px, 6vw, 80px)">
+    <nav class="crumb" aria-label="Fil d’Ariane"></nav>
+    <h1 class="disp h1" style="max-width: 20ch">Catalogue des modules de gestion BTP</h1>
+    <p class="lead" style="margin-top: 16px">Découvrez tous les modules d’Aplomb pour les artisans et entreprises du BTP, à Carcassonne, dans l’Aude et partout en France. Activez ceux dont vous avez besoin, on adapte le reste.</p>
+    <div style="margin-top: 30px">
+      <label class="search-box" for="q-mod">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher un module</span>
+        <input id="q-mod" type="search" placeholder="Rechercher un module…" value="{{q}}" onChange="{{setQ}}">
+      </label>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top: 28px">
+  <div class="wrap">
+    <sc-if value="{{noSearch}}" hint-placeholder-val="{{ true }}">
+      
+      <div class="acc-layout">
+      <div class="acc-side">
+        <p class="eyebrow">7 familles · 20 modules</p>
+        <h2 class="disp h2">Tous les modules, famille par famille</h2>
+        <p class="lead">Vous activez ceux dont vous avez besoin, on adapte le reste à votre façon de travailler.</p>
+        <figure class="side-photo">
+          <img src="/_blob/8250d0089613bf480244de01deb452d8" alt="Chef de chantier consultant Aplomb sur sa tablette dans une maison en pierre en rénovation" width="960" height="1280" loading="lazy">
+        </figure>
+      </div>
+      <div class="acc">
+        <sc-for list="{{acc}}" as="a" hint-placeholder-count="7">
+          <div id="{{a.anchor}}" class="{{a.cls}}">
+            <h3 class="acc-h">
+              <button type="button" class="acc-btn" onClick="{{a.toggle}}" aria-expanded="{{a.expanded}}" aria-controls="{{a.panelId}}">
+                <span class="acc-num">{{a.num}}</span>
+                <span class="acc-label">{{a.label}}</span>
+                <span class="acc-count">{{a.count}}</span>
+                <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="acc-body" id="{{a.panelId}}" role="region" aria-label="{{a.label}}">
+              <div class="acc-inner">
+                <div class="acc-content">
+                  <p class="acc-pitch">{{a.pitch}}</p>
+                  <ul class="acc-mods">
+                    <sc-for list="{{a.items}}" as="m" hint-placeholder-count="3">
+                      <li><h4><span>{{m.title}}</span><sc-if value="{{m.ia}}" hint-placeholder-val="{{ false }}"><span class="tag tag-or">IA</span></sc-if></h4><p>{{m.desc}}</p></li>
+                    </sc-for>
+                  </ul>
+                  <div class="acc-actions">
+                    <a href="{{a.href}}" class="btn btn-or btn-sm">Voir la page dédiée
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                    <sc-if value="{{a.ef}}" hint-placeholder-val="{{ false }}"><span class="ef-stk"><img src="/_blob/1cb1877caff3e9c1bd7a32758593bdce" alt="Label Solution compatible – Facturation électronique" width="900" height="387"></span></sc-if>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}">
+      <p style="margin-top: 20px; font-size: 15px; color: #42526B" aria-live="polite">{{countLabel}}</p>
+    </sc-if>
+
+    <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 18px">
+      <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <section id="{{g.anchor}}" class="card fam-block" aria-label="{{g.label}}">
+          <div class="fam-head">
+            <span class="ic-or fam-ic">
+              <sc-if value="{{g.i1}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></sc-if>
+              <sc-if value="{{g.i2}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg></sc-if>
+              <sc-if value="{{g.i3}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></sc-if>
+              <sc-if value="{{g.i4}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"></path><path d="M4 18v-3a8 8 0 0 1 16 0v3"></path><path d="M10 7V4h4v3"></path></svg></sc-if>
+              <sc-if value="{{g.i5}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></sc-if>
+              <sc-if value="{{g.i6}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg></sc-if>
+              <sc-if value="{{g.i7}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></sc-if>
+            </span>
+            <div>
+              <p class="eyebrow" style="margin: 0 0 6px">Famille {{g.num}} · {{g.countLabel}}</p>
+              <h2 class="disp" style="font-size: clamp(24px, 2.4vw, 30px)">{{g.label}}</h2>
+              <p style="font-size: 16px; line-height: 1.55; color: #42526B; margin-top: 8px">{{g.pitch}}</p>
+            </div>
+            <sc-if value="{{g.ef}}" hint-placeholder-val="{{ false }}"><span class="ef-stk"><img src="/_blob/1cb1877caff3e9c1bd7a32758593bdce" alt="Label Solution compatible – Facturation électronique" width="900" height="387"></span></sc-if>
+          </div>
+          <ul class="fam-list">
+            <sc-for list="{{g.items}}" as="m" hint-placeholder-count="3">
+              <li class="fam-item">
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><h3>{{m.title}}</h3><sc-if value="{{m.ia}}" hint-placeholder-val="{{ false }}"><span class="tag tag-or">IA</span></sc-if></div>
+                <p>{{m.desc}}</p>
+                <sc-if value="{{m.link}}" hint-placeholder-val="{{ false }}"><a href="Receptionniste.dc.html" class="fam-link">En savoir plus →</a></sc-if>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+      </sc-for>
+      </sc-if>
+      <div class="mod-new">
+        <span class="mod-new-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+        <div class="mod-new-tx">
+          <h3>Votre module n’existe pas ?</h3>
+          <p>Décrivez-nous votre besoin : on développe le module sur mesure et on l’ajoute à votre application.</p>
+        </div>
+        <a href="SurMesure.dc.html" class="btn btn-or btn-sm">Proposer mon module
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <p class="card" style="padding: 24px; margin-top: 16px; font-size: 17px; color: #42526B">Aucun module ne correspond à « {{q}} ». Essayez un autre mot, ou <a href="SurMesure.dc.html" style="color: #0B2F6B; font-weight: 700">proposez-nous ce module</a>.</p>
+    </sc-if>
+  </div>
+</section>
+
+<dc-import name="CtaBanner" hint-size="100%,380px"></dc-import>
+<dc-import name="Footer" hint-size="100%,220px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  catalog() {
+    return [
+      { fam: "appels", title: "Réceptionniste IA", desc: "Répond à toutes vos demandes entrantes (appels, e-mails, SMS, WhatsApp, réseaux sociaux) selon vos besoins, les qualifie et les classe dans la fiche client.", ia: true, link: true },
+      { fam: "appels", title: "Prise de rendez-vous en ligne", desc: "Vos clients réservent eux-mêmes un créneau de visite de chiffrage, directement dans votre planning." },
+      { fam: "appels", title: "Centralisation des demandes", desc: "Téléphone, e-mail, SMS, WhatsApp, Facebook, Instagram, formulaire du site : chaque demande arrive dans la fiche client, au même endroit." },
+      { fam: "devis", title: "Devis à la voix ou en photo", desc: "Dictez vos ouvrages ou prenez une photo : le devis se prépare, vous n’avez plus qu’à le vérifier.", ia: true },
+      { fam: "devis", title: "Relance automatique des devis", desc: "Les devis sans réponse sont relancés au bon moment, sans que vous ayez à y penser." },
+      { fam: "facturation", title: "Facture électronique conforme", desc: "Des factures au bon format, prêtes pour la réforme de la facture électronique." },
+      { fam: "facturation", title: "Acomptes, situations et soldes", desc: "Facturez l’avancement de vos chantiers simplement, du premier acompte au solde." },
+      { fam: "facturation", title: "Relance des impayés", desc: "Les factures en retard sont relancées, avec un suivi clair de vos encaissements." },
+      { fam: "chantier", title: "Compte-rendu de chantier", desc: "Rédigez et partagez vos comptes-rendus depuis le chantier, en quelques minutes." },
+      { fam: "chantier", title: "Planning des chantiers et des équipes", desc: "Qui est où, quand, sur quel chantier. Vos équipes le voient sur leur téléphone." },
+      { fam: "chantier", title: "Pointage des heures", desc: "Vos compagnons pointent leurs heures sur le chantier, tout remonte au bureau." },
+      { fam: "chantier", title: "Commandes fournisseurs et achats", desc: "Passez vos commandes et suivez vos achats chantier par chantier." },
+      { fam: "chantier", title: "Rentabilité par chantier", desc: "Comparez le devis aux coûts réels et sachez, en direct, si chaque chantier gagne de l’argent." },
+      { fam: "chantier", title: "Dossier photo horodaté", desc: "Les photos de chantier sont classées et datées automatiquement, prêtes en cas de litige." },
+      { fam: "reputation", title: "Demande d’avis Google", desc: "En fin de chantier, vos clients reçoivent une demande d’avis au bon moment." },
+      { fam: "reputation", title: "Rappels de rendez-vous et d’entretien", desc: "Vos clients sont prévenus avant chaque rendez-vous et chaque entretien à prévoir." },
+      { fam: "sav", title: "PV de réception et levée des réserves", desc: "Faites signer le PV sur place, suivez les réserves et la retenue de garantie." },
+      { fam: "sav", title: "Garantie de parfait achèvement", desc: "Suivez les demandes pendant l’année de garantie, sans rien laisser passer." },
+      { fam: "admin", title: "Suivi des documents légaux", desc: "Attestations, assurances, Kbis : vous êtes prévenu avant chaque échéance." },
+      { fam: "admin", title: "Pièces pour le comptable", desc: "Factures et justificatifs sont collectés et classés pour votre comptable." }
+    ];
+  }
+  families() {
+    return [
+      { id: "all", label: "Tous" },
+      { id: "appels", label: "Appels & demandes", pitch: "Plus aucune demande perdue, même quand vous êtes sur le chantier." },
+      { id: "devis", label: "Devis", pitch: "Des devis qui partent vite, et qui reviennent signés." },
+      { id: "facturation", label: "Facturation", pitch: "Être payé à temps, au bon format, sans courir après personne." },
+      { id: "chantier", label: "Suivi de chantier", pitch: "Chaque chantier sous contrôle, du planning à la marge finale." },
+      { id: "reputation", label: "Réputation & fidélisation", pitch: "Des clients qui reviennent, et qui vous recommandent." },
+      { id: "sav", label: "Réception & SAV", pitch: "Une fin de chantier propre, sans rien oublier." },
+      { id: "admin", label: "Administratif", pitch: "La paperasse rangée, à jour, prête à transmettre." }
+    ];
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state || {};
+    var q = s.q || "";
+    var fam = "all";
+    var famList = this.families();
+    var labels = {};
+    famList.forEach(function (f) { labels[f.id] = f.label; });
+    var order = ["appels", "devis", "facturation", "chantier", "reputation", "sav", "admin"];
+    var norm = function (x) { return String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+    var nq = norm(q.trim());
+    var items = this.catalog().filter(function (m) {
+      if (fam !== "all" && m.fam !== fam) return false;
+      if (!nq) return true;
+      return norm(m.title + " " + m.desc + " " + labels[m.fam]).indexOf(nq) !== -1;
+    }).map(function (m) {
+      var k = order.indexOf(m.fam) + 1;
+      return {
+        title: m.title, desc: m.desc, famLabel: labels[m.fam], ia: !!m.ia, link: !!m.link,
+        i1: k === 1, i2: k === 2, i3: k === 3, i4: k === 4, i5: k === 5, i6: k === 6, i7: k === 7
+      };
+    });
+    var fams = famList.map(function (f) {
+      return {
+        label: f.label,
+        cls: f.id === fam ? "fchip on" : "fchip",
+        pressed: f.id === fam ? "true" : "false",
+        pick: function () { self.setState({ fam: f.id }); }
+      };
+    });
+    var all = this.catalog();
+    var open = s.open == null ? 0 : s.open;
+    var famOf = function (id) { return famList.filter(function (x) { return x.id === id; })[0]; };
+    var acc = order.map(function (id, i) {
+      var f = famOf(id);
+      var mods = all.filter(function (m) { return m.fam === id; });
+      var isOpen = i === open;
+      return {
+        cls: isOpen ? "acc-item open" : "acc-item",
+        expanded: isOpen ? "true" : "false",
+        anchor: "famille-" + id, panelId: "acc-panel-" + id,
+        num: "0" + (i + 1), label: f.label, pitch: f.pitch, ef: id === "facturation",
+        href: {
+          appels: "Receptionniste.dc.html", devis: "FamilleDevis.dc.html", facturation: "FamilleFacturation.dc.html",
+          chantier: "FamilleChantier.dc.html", reputation: "FamilleReputation.dc.html", sav: "FamilleSAV.dc.html", admin: "FamilleAdministratif.dc.html"
+        }[id],
+        count: mods.length + (mods.length > 1 ? " modules" : " module"),
+        items: mods.map(function (m) { return { title: m.title, desc: m.desc, ia: !!m.ia }; }),
+        toggle: function () { self.setState({ open: isOpen ? -1 : i }); }
+      };
+    });
+    var n = items.length;
+    var groups = famList.filter(function (f) { return f.id !== "all"; }).map(function (f) {
+      var k = order.indexOf(f.id) + 1;
+      var list = items.filter(function (m) { return m.famLabel === f.label; });
+      return {
+        label: f.label, pitch: f.pitch, num: "0" + k, ef: f.id === "facturation", anchor: "fam-" + f.id,
+        countLabel: list.length + (list.length > 1 ? " modules" : " module"),
+        items: list,
+        i1: k === 1, i2: k === 2, i3: k === 3, i4: k === 4, i5: k === 5, i6: k === 6, i7: k === 7
+      };
+    }).filter(function (g) { return g.items.length > 0; });
+    return {
+      q: q,
+      setQ: function (e) { self.setState({ q: e.target.value }); },
+      fams: fams,
+      acc: acc,
+      noSearch: !nq,
+      searching: !!nq,
+      total: all.length,
+      items: items,
+      groups: groups,
+      empty: n === 0,
+      countLabel: n === 0 ? "Aucun module trouvé" : (n === 1 ? "1 module" : n + " modules")
+    };
+  }
+}
+</script>
+</body>
+</html>

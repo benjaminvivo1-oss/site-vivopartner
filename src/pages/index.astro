@@ -1,25 +1,390 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import Constat from '../components/home/Constat.astro';
-import Leviers from '../components/home/Leviers.astro';
-import Simulateur from '../components/home/Simulateur.astro';
-import QuiJeSuis from '../components/home/QuiJeSuis.astro';
-import Faq from '../components/home/Faq.astro';
-import Contact from '../components/home/Contact.astro';
+// Fichier généré par tools/convert.mjs depuis la maquette : ne pas modifier à la main.
+import Header from "../components/Header.astro";
+import Scene from "../components/gen/Scene.astro";
+import CtaBanner from "../components/gen/CtaBanner.astro";
+import Footer from "../components/gen/Footer.astro";
+import Base from "../layouts/Base.astro";
+const __props = { ...{"autoplay":true}, ...Astro.props };
+class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState() {} }
+class Component extends DCLogic {
+  scenes() {
+    return [
+      { key: "demandes", label: "Appel entrant" },
+      { key: "devis", label: "Devis" },
+      { key: "clients", label: "Signature" },
+      { key: "planning", label: "Chantier" },
+      { key: "factures", label: "Facturation" },
+      { key: "dashboard", label: "Pilotage" }
+    ];
+  }
+  componentDidMount() {
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var auto = this.props.autoplay ?? true;
+    this.setState({ scene: 0, t: 0, playing: auto && !reduce });
+    var self = this;
+    var DUR = 5000, TICK = 200, N = 6;
+    this.timer = setInterval(function () {
+      var s = self.state || {};
+      if (s.playing === false) return;
+      var t = (s.t || 0) + TICK;
+      var scene = s.scene || 0;
+      if (t >= DUR) { t = 0; scene = (scene + 1) % N; }
+      self.setState({ t: t, scene: scene });
+    }, TICK);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    var self = this;
+    var DUR = 5000;
+    var list = this.scenes();
+    var s = this.state || {};
+    var scene = s.scene || 0;
+    var t = s.t || 0;
+    var playing = s.playing !== false;
+    var pct = Math.min(100, (t / DUR) * 100);
+    var fmt = function (ms) {
+      var sec = Math.floor(ms / 1000);
+      var m = Math.floor(sec / 60);
+      sec = sec % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+    };
+    var nav = {};
+    list.forEach(function (c, i) { nav[c.key] = i === scene ? "is-active" : ""; });
+    var chapters = list.map(function (c, i) {
+      return {
+        num: "0" + (i + 1),
+        label: c.label,
+        aria: "Aller au chapitre " + (i + 1) + " : " + c.label,
+        fill: i < scene ? "100%" : (i === scene ? pct.toFixed(1) + "%" : "0%"),
+        cls: i === scene ? "chap is-current" : "chap",
+        go: function () { self.setState({ scene: i, t: 0 }); }
+      };
+    });
+    return {
+      s0: scene === 0, s1: scene === 1, s2: scene === 2,
+      s3: scene === 3, s4: scene === 4, s5: scene === 5,
+      nav: nav,
+      chapters: chapters,
+      playing: playing,
+      paused: !playing,
+      playLabel: playing ? "Mettre la démo en pause" : "Lire la démo",
+      playerCls: playing ? "player" : "player is-paused",
+      toggle: function () { self.setState({ playing: !((self.state || {}).playing !== false) }); },
+      time: fmt(scene * DUR + t) + " / " + fmt(list.length * DUR)
+    };
+  }
+}
+const v = new Component(__props).renderVals() || {};
 ---
+<Base route="/" page="Main">
+<div class="site" style="font-family: 'Inter', system-ui, sans-serif; color: #101828">
 
-<BaseLayout page="accueil">
-  <Hero />
-  <Constat />
-  <Leviers />
-  <Simulateur />
-  <QuiJeSuis />
-  <Faq />
-  <Contact />
-</BaseLayout>
+<Header active="home" />
 
-<script>
-  import '../scripts/home-sim';
-  import '../scripts/contact';
-</script>
+<!-- ============ HERO ============ -->
+<section id="contenu" class="hero">
+  <div class="hero-bg"><Scene fade={true} /></div>
+  <div class="hero-in wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(48px, 7vw, 120px); padding-block: clamp(48px, 6vw, 88px) clamp(56px, 6vw, 88px); max-width: 1440px">
+    <div style="flex: 1 1 440px; min-width: 0">
+      <p class="eyebrow">LOGICIEL DE GESTION BTP · CARCASSONNE · AUDE</p>
+      <h1 class="disp h1">Toute votre entreprise BTP, dans une seule application.</h1>
+      <p class="lead" style="margin-top: 22px; font-size: clamp(18px, 1.6vw, 21px); color: #101828">Une application de gestion sur-mesure centralisée pour les entreprises du BTP de Carcassonne, de l’Aude et de toute la francophonie.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px">
+        <a href="#contact" class="btn btn-or">Réserver mon diagnostic gratuit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href="/aplomb/modules/" class="btn btn-out">Découvrir Aplomb</a>
+      </div>
+      <p class="hero-diag">30 minutes sur place ou en visio · gratuit et sans engagement</p>
+      <p style="margin-top: 26px; font-size: 15px; color: #42526B; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center">
+        <span style="display: inline-flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B85309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Conçue par Vivo Partner</span></span>
+        <a href="tel:+33640202246" style="display: inline-flex; gap: 6px; align-items: center; font-weight: 600; color: #0B2F6B; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B85309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>06 40 20 22 46</a>
+      </p>
+    </div><div class="hero-vis" style="flex: 1.3 1 600px; min-width: 0; position: relative" role="img" aria-label="L’application Aplomb sur un ordinateur portable et un téléphone, entourés des logos des applications connectées (Gmail, WhatsApp, Google Agenda, Google Drive, Excel) et de notifications : nouveau mail, message WhatsApp, nouveau devis, facture électronique émise, paiement reçu, label Solution compatible – Facturation électronique, nouvel avis Google, appel pris par la réceptionniste IA.">
+      <div class="laptop">
+        <div class="laptop-screen">
+          <div class="screen" style="height: clamp(290px, 27vw, 370px)">
+            <div class="app-side hide-sm">
+              <div class="app-logo"><svg width="22" height="15" viewBox="-4 -4 230 158" aria-hidden="true"><path d="M0 150 88 0h46l88 150h-48L111 42 48 150z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"></path><path d="M64 150 93 100h45l-29 50z" fill="#F58220"></path></svg>Aplomb</div>
+              <span class="nav-item is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>Tableau de bord</span>
+              <span class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>Appels &amp; demandes</span>
+              <span class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>Clients</span>
+              <span class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20"></path><path d="M4 18v-3a8 8 0 0 1 16 0v3"></path><path d="M10 7V4h4v3"></path></svg>Chantiers</span>
+              <span class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>Devis</span>
+              <span class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg>Factures</span>
+              <span class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Planning</span>
+              <span class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path></svg>Rapports</span>
+            </div>
+            <div class="app-main">
+              <div class="app-top">
+                <div><p class="h-app">Bonjour Benjamin</p><p class="sub-app">Voici un aperçu de votre activité aujourd’hui.</p></div>
+                <span style="display: flex; gap: 8px; align-items: center"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span><span class="avatar">B</span></span>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><span class="sub-app">Clients</span><strong>124</strong><span class="delta">+12 %</span></div>
+                <div class="kpi"><span class="sub-app">Chantiers</span><strong>18</strong><span class="delta">+8 %</span></div>
+                <div class="kpi"><span class="sub-app">Devis</span><strong>12</strong><span class="delta">+15 %</span></div>
+                <div class="kpi"><span class="sub-app">Factures</span><strong>7</strong><span class="delta">+2 %</span></div>
+              </div>
+              <div class="split">
+                <div class="acard col" style="flex: 1.5">
+                  <div class="rowb"><span class="lbl">Activité des 30 derniers jours</span><span class="chip chip-ok">+24 %</span></div>
+                  <svg viewBox="0 0 300 100" preserveAspectRatio="none" style="width: 100%; height: 100%; min-height: 70px; display: block" aria-hidden="true">
+                    <path d="M0 82 L30 76 L60 79 L90 64 L120 68 L150 52 L180 57 L210 40 L240 44 L270 26 L300 18 L300 100 L0 100 Z" fill="#E3E9F5"></path>
+                    <path d="M0 82 L30 76 L60 79 L90 64 L120 68 L150 52 L180 57 L210 40 L240 44 L270 26 L300 18" fill="none" stroke="#0B2F6B" stroke-width="2.5" stroke-linejoin="round"></path>
+                    <circle cx="300" cy="18" r="5" fill="#F58220"></circle>
+                  </svg>
+                </div>
+                <div class="acard col hide-sm" style="flex: 1">
+                  <span class="lbl">Prochains rendez-vous</span>
+                  <span style="font-size: 11.5px; display: flex; gap: 8px; align-items: center"><span class="chip chip-accent">10:00</span>Visite · Mme Laurent</span>
+                  <span style="font-size: 11.5px; display: flex; gap: 8px; align-items: center"><span class="chip">14:00</span>Point chantier Garnier</span>
+                  <span style="font-size: 11.5px; display: flex; gap: 8px; align-items: center"><span class="chip">16:30</span>Réception Les Tilleuls</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+
+      <!-- téléphone à côté de l’ordinateur -->
+      <div class="phone hide-sm" style="position: absolute; right: 0; bottom: 4px; width: 196px; height: 400px; padding: 7px; border-radius: 32px; z-index: 5">
+        <div class="phone-screen" style="border-radius: 26px">
+          <div class="phone-notch" style="width: 62px; height: 17px"></div>
+          <div class="phone-body" style="padding: 10px 11px; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><p class="h-app" style="font-size: 15px">Aujourd’hui</p><span class="avatar" style="width: 24px; height: 24px; font-size: 10px">B</span></div>
+            <div class="notif" style="border: 1.5px solid #F58220; padding: 8px 9px; gap: 8px; font-size: 10.5px">
+              <span class="ic" style="width: 24px; height: 24px; border-radius: 6px; background: #0B2F6B"><svg viewBox="-4 -4 230 158" aria-hidden="true" style="width: 15px; height: 10px"><path d="M0 150 88 0h46l88 150h-48L111 42 48 150z" fill="#fff"></path><path d="M64 150 93 100h45l-29 50z" fill="#F58220"></path></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 1px"><strong style="font-size: 11px">Appel pris par l’IA</strong><span class="sub-app" style="font-size: 10px">Mme Laurent · salle de bain</span></span>
+            </div>
+            <div class="kpi" style="padding: 8px 10px"><span class="sub-app" style="font-size: 10px">CA signé ce mois</span><strong style="font-size: 17px">84 200 €</strong></div>
+            <div class="req" style="padding: 8px 10px; font-size: 11px"><strong>10:00 · Visite de chiffrage</strong><span class="sub-app" style="font-size: 10px">Mme Laurent · Carcassonne</span></div>
+            <div class="req" style="padding: 8px 10px; font-size: 11px"><strong>14:00 · Point chantier</strong><span class="sub-app" style="font-size: 10px">Garnier · Narbonne</span></div>
+            <span class="app-btn" style="justify-content: center; margin-top: auto; height: 30px; font-size: 11px">Nouveau devis</span>
+          </div>
+          <div class="phone-tabs" style="padding: 8px 0 12px">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+          </div>
+        </div>
+      <span class="chipicon lbl glass float hide-sm" style="top: 367px; animation-delay: -3.5s; width: 158px; height: 56px; position: absolute; left: 98px" title="Solution compatible – Facturation électronique"><img src="/images/label-solution-compatible-facturation-electronique.png" alt="" width="900" height="387"></span></div>
+
+      <!-- notifications (logos des vraies applications) -->
+      
+      <div class="ncard glass float hide-sm" style="top: 134px; left: -40px; animation-delay: -3s; position: absolute">
+        <span class="ic brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#25D366" d="M24 4a20 20 0 0 0-17.3 30L4 44l10.3-2.7A20 20 0 1 0 24 4z"></path><path fill="#fff" d="M34.6 29.2c-.6-.3-3.4-1.7-3.9-1.9-.5-.2-.9-.3-1.3.3-.4.6-1.5 1.9-1.8 2.2-.3.4-.7.4-1.2.1-.6-.3-2.4-.9-4.6-2.8-1.7-1.5-2.8-3.4-3.2-3.9-.3-.6 0-.9.3-1.2l.9-1c.3-.3.4-.6.6-1 .2-.4.1-.7 0-1-.1-.3-1.3-3.1-1.8-4.3-.5-1.1-.9-1-1.3-1h-1.1c-.4 0-1 .1-1.5.7-.5.6-2 1.9-2 4.7s2 5.4 2.3 5.8c.3.4 4 6.1 9.6 8.5 1.3.6 2.4.9 3.2 1.2 1.4.4 2.6.4 3.6.2 1.1-.2 3.4-1.4 3.8-2.7.5-1.3.5-2.5.3-2.7-.1-.3-.5-.4-1.1-.7z"></path></svg></span>
+        <span><span class="t">M. Garnier · WhatsApp</span><br><span class="s">« Vous passez quand pour le devis ? »</span></span>
+      </div>
+      
+      <div class="ncard glass float hide-sm" style="top: 32px; right: -121px; animation-delay: -2.5s; position: absolute">
+        <span class="ic ap"><svg viewBox="-4 -4 230 158" aria-hidden="true"><path d="M0 150 88 0h46l88 150h-48L111 42 48 150z" fill="#fff"></path><path d="M64 150 93 100h45l-29 50z" fill="#F58220"></path></svg></span>
+        <span><span class="t">Facture électronique émise <span class="chip chip-ok" style="margin-left: 4px">✓ Conforme</span></span><br><span class="s">#FAC-2026-321 · il y a 3 min</span></span>
+      </div>
+      <div class="ncard glass float hide-sm" style="bottom: 34px; left: -40px; animation-delay: -0.5s">
+        <span class="ic brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.1 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg></span>
+        <span><span class="t">Nouvel avis Google</span><br><span class="s">★★★★★ · il y a 5 min</span></span>
+      </div>
+      <div class="ncard glass float hide-sm" style="bottom: -22px; left: 36%; animation-delay: -5.5s">
+        <span class="ic ap"><svg viewBox="-4 -4 230 158" aria-hidden="true"><path d="M0 150 88 0h46l88 150h-48L111 42 48 150z" fill="#fff"></path><path d="M64 150 93 100h45l-29 50z" fill="#F58220"></path></svg></span>
+        <span><span class="t">Paiement reçu</span><br><span class="s">+1 115,40 € · acompte Laurent</span></span>
+      </div>
+
+      <!-- icônes d’applications -->
+      
+      <span class="chipicon glass brand float hide-sm" style="top: -18px; left: 40%; animation-delay: -2s" title="Google Agenda"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="5" fill="#fff" stroke="#4285F4" stroke-width="3"></rect><path d="M6 15v-4a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v4z" fill="#4285F4"></path><text x="24" y="35.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#1967D2">31</text><path d="M33 42h4a5 5 0 0 0 5-5v-4z" fill="#EA4335"></path></svg></span>
+      <span class="chipicon glass brand float hide-sm" style="top: 250px; left: -34px; animation-delay: -4.5s" title="Excel"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="6" width="28" height="36" rx="3" fill="#21A366"></rect><path fill="#33C481" d="M28 6h11a3 3 0 0 1 3 3v8H28z"></path><path fill="#107C41" d="M14 33h28v6a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z"></path><rect x="6" y="14" width="20" height="20" rx="2.5" fill="#107C41"></rect><path fill="#fff" d="M11 19h3.3l2.2 3.6 2.2-3.6H22l-3.6 5 3.8 5h-3.3l-2.4-3.8-2.4 3.8h-3.3l3.8-5z"></path></svg></span>
+      
+    <span class="chipicon glass brand float hide-sm" style="left: 18px; animation-delay: -1.5s; position: absolute; top: 329px; width: 55px; height: 49px" title="Google Drive"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#00AC47" d="M16 7l8 14-12 20-8-13z"></path><path fill="#FFBA00" d="M16 7h16l12 21H28z"></path><path fill="#4285F4" d="M12 41h25l7-13H19.5z"></path></svg></span></div>
+
+    <!-- visual -->
+    
+  <div class="ncard glass float hide-md" style="top: 88px; animation-delay: -4s; position: absolute; left: 1082px">
+        <span class="ic ap"><svg viewBox="-4 -4 230 158" aria-hidden="true"><path d="M0 150 88 0h46l88 150h-48L111 42 48 150z" fill="#fff"></path><path d="M64 150 93 100h45l-29 50z" fill="#F58220"></path></svg></span>
+        <span><span class="t">Nouveau devis</span><br><span class="s">#DEV-2026-1047 · il y a 1 min</span></span>
+      </div><div class="ncard glass float hide-md" style="top: 108px; left: 644px; animation-delay: -1s; position: absolute">
+        <span class="ic brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M6 40h7V23L3 15.5V37a3 3 0 0 0 3 3z"></path><path fill="#34A853" d="M35 40h7a3 3 0 0 0 3-3V15.5L35 23z"></path><path fill="#FBBC04" d="M35 10v13l10-7.5V12c0-3.7-4.2-5.8-7.2-3.6z"></path><path fill="#EA4335" d="M13 23V10l11 8.3L35 10v13l-11 8.3z"></path><path fill="#C5221F" d="M3 12v3.5L13 23V10l-2.8-2.1C7.2 5.7 3 7.8 3 12z"></path></svg></span>
+        <span><span class="t">Nouveau mail</span><br><span class="s">De : contact@client.fr · il y a 2 min</span></span>
+      </div></div>
+</section>
+
+<!-- ============ BÉNÉFICES ============ -->
+<section style="position: relative; z-index: 3; background: #FFFFFF; border-top: 1px solid #E3E8F0; border-bottom: 1px solid #E3E8F0; box-shadow: 0 24px 44px -34px rgba(11,47,107,.4)">
+  <h2 class="sr-only">Les avantages d’Aplomb pour les entreprises du BTP</h2>
+  <div class="benefits" style="max-width: 1600px; margin: 0 auto; padding: 6px clamp(16px, 2.5vw, 48px)">
+    <div class="benefit">
+      <span class="ic-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9 2h6"></path></svg></span>
+      <div><h3>Gagnez du temps</h3><p>Automatisez vos tâches et centralisez vos outils.</p></div>
+    </div>
+    <div class="benefit">
+      <span class="ic-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 16v-4M12 16V8M17 16v-7"></path></svg></span>
+      <div><h3>Pilotez toute votre activité</h3><p>Suivez vos chantiers et vos chiffres en temps réel.</p></div>
+    </div>
+    <div class="benefit">
+      <span class="ic-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span>
+      <div><h3>Gagner des chantiers</h3><p>Appels, messages, devis… plus aucune opportunité ratée.</p></div>
+    </div>
+    <div class="benefit">
+      <span class="ic-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 13a2 2 0 0 0 0-2l-1.1-.4a6.5 6.5 0 0 0-.7-1.7l.5-1.1a2 2 0 0 0-1.4-1.4l-1.1.5a6.5 6.5 0 0 0-1.7-.7L13.5 5a2 2 0 0 0-2 0l-.4 1.1a6.5 6.5 0 0 0-1.7.7l-1.1-.5a2 2 0 0 0-1.4 1.4l.5 1.1a6.5 6.5 0 0 0-.7 1.7L5.6 11a2 2 0 0 0 0 2l1.1.4c.2.6.4 1.2.7 1.7l-.5 1.1a2 2 0 0 0 1.4 1.4l1.1-.5c.5.3 1.1.6 1.7.7l.4 1.1a2 2 0 0 0 2 0l.4-1.1c.6-.2 1.2-.4 1.7-.7l1.1.5a2 2 0 0 0 1.4-1.4l-.5-1.1c.3-.5.6-1.1.7-1.7z"></path><circle cx="12.5" cy="12" r="2.5"></circle></svg></span>
+      <div><h3>Une application sur mesure</h3><p>Des modules adaptés à vos besoins, pour une gestion qui vous ressemble.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTRE SOLUTION ============ -->
+<section class="sec">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px, 4vw, 64px); align-items: center">
+    <div style="flex: 1 1 340px; min-width: 0">
+      <p class="eyebrow">Notre solution</p>
+      <h2 class="disp h2">Une plateforme complète pour le BTP</h2>
+      <p class="lead">7 grandes familles de modules pour gérer votre entreprise de A à Z, dans une seule application construite sur mesure.</p>
+      <a href="/aplomb/modules/" class="btn btn-or" style="margin-top: 30px">Découvrir tous les modules
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <div class="mods-grid" style="flex: 2.4 1 640px; min-width: 0">
+      <a href="/receptionniste-ia/" class="card mcard">
+        <span class="ic-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <h3>Appels &amp; demandes</h3><p>Réceptionniste IA, rendez-vous en ligne, demandes centralisées</p>
+      </a>
+      <a href="/aplomb/modules/" class="card mcard">
+        <span class="ic-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg></span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <h3>Devis</h3><p>Devis à la voix ou en photo, relance automatique</p>
+      </a>
+      <a href="/aplomb/modules/" class="card mcard">
+        <span class="ic-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"></path><path d="M4 18v-3a8 8 0 0 1 16 0v3"></path><path d="M10 7V4h4v3"></path></svg></span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <h3>Suivi de chantier</h3><p>Planning, pointage, achats, rentabilité, photos</p>
+      </a><a href="/aplomb/modules/" class="card mcard">
+        <span class="ic-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span>
+        <span class="mcard-tape"><img src="/images/label-solution-compatible-facturation-electronique.png" alt="Label Solution compatible – Facturation électronique" width="900" height="387"></span>
+        <h3>Facturation</h3><p>Facture électronique, acomptes et situations, relance des impayés</p>
+      </a>
+      
+      <a href="/aplomb/modules/" class="card mcard">
+        <span class="ic-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <h3>Réputation &amp; fidélisation</h3><p>Avis Google, rappels de rendez-vous et d’entretien</p>
+      </a>
+      <a href="/aplomb/modules/" class="card mcard">
+        <span class="ic-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg></span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <h3>Réception &amp; SAV</h3><p>PV de réception, réserves, garantie de parfait achèvement</p>
+      </a>
+      <a href="/aplomb/modules/" class="card mcard">
+        <span class="ic-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+        <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <h3>Administratif</h3><p>Documents légaux, pièces pour le comptable</p>
+      </a>
+      <a href="/aplomb/sur-mesure/" class="card mcard" style="background: #0B2F6B; border-color: #0B2F6B">
+        <span class="ic-or" style="background: #F58220; color: #0B2F6B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+        <span class="arr" aria-hidden="true" style="color: #fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <h3 style="color: #fff">Votre module</h3><p style="color: #D3DBEA">Un besoin unique ? On le construit pour vous.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACTURE ÉLECTRONIQUE ============ -->
+<section id="e-facture" style="padding-bottom: clamp(56px, 7vw, 96px)">
+  
+</section>
+
+<!-- ============ SUR MESURE ============ -->
+<section style="padding-bottom: clamp(64px, 8vw, 112px)">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: center">
+    <div style="flex: 1.1 1 460px; min-width: 0; position: relative; height: clamp(320px, 32vw, 440px); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(11,47,107,.55)">
+      <img src="/images/logiciel-btp-artisan-chantier.jpg" alt="Un compagnon du BTP en gilet haute visibilité consulte le logiciel de gestion Aplomb sur une tablette, sur un chantier." loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block">
+      
+    </div>
+    <div style="flex: 1 1 400px; min-width: 0">
+      <p class="eyebrow">Développement sur mesure</p>
+      <h2 class="disp h2">Votre besoin n’existe pas encore ? Nous pouvons le créer.</h2>
+      <p class="lead">Un module spécifique, une fonctionnalité unique ? Nous étudions votre besoin et développons une solution sur mesure, qui pourra ensuite rejoindre le catalogue d’Aplomb.</p>
+      <a href="/aplomb/sur-mesure/" class="btn btn-out" style="margin-top: 30px">Proposer mon module
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<section style="padding-bottom: clamp(24px, 4vw, 48px); overflow: hidden">
+  <div class="wrap proc">
+    <span class="proc-blob" aria-hidden="true"></span>
+    <div class="proc-intro">
+      <p class="eyebrow">Comment ça marche ?</p>
+      <h2 class="disp h2">Une mise en place simple et accompagnée</h2>
+      <p class="lead">De l’échange au déploiement, nous vous accompagnons à chaque étape, à Carcassonne ou à distance.</p>
+      <a href="/aplomb/sur-mesure/" class="btn btn-or" style="margin-top: 28px">Découvrir le processus
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <svg class="proc-curve" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+      <path class="proc-shadow" vector-effect="non-scaling-stroke" d="M0 400C40 440 70 480 100 480C200 480 240 400 340 400C440 400 480 330 580 330C680 330 720 130 820 130C900 130 960 118 1000 122"></path>
+      <path class="proc-line" vector-effect="non-scaling-stroke" d="M0 400C40 440 70 480 100 480C200 480 240 400 340 400C440 400 480 330 580 330C680 330 720 130 820 130C900 130 960 118 1000 122"></path>
+    </svg>
+    <ol class="proc-steps">
+      <li class="proc-step" style="--x: 10%; --y: 480px">
+        <span class="proc-num" aria-hidden="true">1</span><span class="proc-dot" aria-hidden="true"></span>
+        <div class="proc-tx"><h3>Échange et diagnostic</h3><p>On se rencontre, sur place ou en visio, pour comprendre votre métier et ce qui vous fait perdre du temps.</p></div>
+      </li>
+      <li class="proc-step" style="--x: 34%; --y: 400px">
+        <span class="proc-num" aria-hidden="true">2</span><span class="proc-dot" aria-hidden="true"></span>
+        <div class="proc-tx"><h3>Conception</h3><p>On choisit ensemble les modules utiles et on adapte les écrans à votre façon de travailler.</p></div>
+      </li>
+      <li class="proc-step" style="--x: 58%; --y: 330px">
+        <span class="proc-num" aria-hidden="true">3</span><span class="proc-dot" aria-hidden="true"></span>
+        <div class="proc-tx"><h3>Développement</h3><p>On construit votre application et on la teste avec vous avant de la mettre en service.</p></div>
+      </li>
+      <li class="proc-step" style="--x: 82%; --y: 130px">
+        <span class="proc-num" aria-hidden="true">4</span><span class="proc-dot" aria-hidden="true"></span>
+        <div class="proc-tx"><h3>Évolution</h3><p>Votre outil grandit avec votre entreprise : nouveaux modules, ajustements, suivi dans la durée.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ANCRAGE LOCAL ============ -->
+<section class="sec" style="background: #E3E9F5; margin-top: clamp(40px, 6vw, 72px)">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: flex-start">
+    <div style="flex: 1.2 1 460px; min-width: 0">
+      <p class="eyebrow" style="color: #0B2F6B">Basés à Carcassonne</p>
+      <h2 class="disp h2">Votre partenaire digital du BTP à Carcassonne et dans l’Aude</h2>
+      <p class="lead">Vivo Partner est installé à Carcassonne. Nous accompagnons les artisans, TPE et PME du bâtiment de l’Aude et de toute l’Occitanie, en rendez-vous sur place ou en visio, de la première rencontre jusqu’à l’utilisation d’Aplomb au quotidien.</p>
+      <p class="lead" style="margin-top: 14px">Maçons, plombiers, électriciens, menuisiers, couvreurs, entreprises de rénovation : Aplomb s’adapte à votre métier, que vous travailliez seul ou avec une équipe.</p>
+      <ul class="cities" aria-label="Zone d’intervention">
+        <li>Carcassonne</li><li>Narbonne</li><li>Castelnaudary</li><li>Limoux</li><li>Lézignan-Corbières</li><li>Quillan</li><li>Béziers</li><li>Perpignan</li><li>Toulouse</li><li>Montpellier</li>
+      </ul>
+      <p style="margin-top: 18px; font-size: 16px; color: #42526B">Et à distance partout en France et dans les pays francophones. <a href="/a-propos/" style="color: #0B2F6B; font-weight: 600">Découvrir Vivo Partner</a></p>
+    </div>
+    <div class="card faq" style="flex: 1 1 400px; min-width: 0; padding: 6px 28px">
+      <details open="">
+        <summary>Vous intervenez à Narbonne, Castelnaudary ou Limoux ?</summary>
+        <p>Oui. Nous accompagnons les entreprises du BTP dans toute l’Aude et en Occitanie, sur place ou en visio, et partout en France à distance.</p>
+      </details>
+      <details>
+        <summary>Faut-il être près de Carcassonne pour utiliser Aplomb ?</summary>
+        <p>Non. Aplomb fonctionne en ligne, sur ordinateur, tablette et téléphone. La proximité facilite simplement les rencontres pendant la mise en route.</p>
+      </details>
+      <details>
+        <summary>Comment voir Aplomb en démonstration ?</summary>
+        <p>Appelez le <a href="tel:+33640202246" style="color: #0B2F6B; font-weight: 600">06 40 20 22 46</a> ou remplissez le formulaire ci-dessous : on vous montre Aplomb avec vos propres exemples.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<CtaBanner />
+<Footer />
+
+</div>
+</Base>

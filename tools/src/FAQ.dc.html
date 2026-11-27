@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FAQ Aplomb : logiciel de gestion BTP, réceptionniste IA, facture électronique | Vivo Partner Carcassonne</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aplomb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Source+Serif+4:opsz,wght@8..60,700&amp;display=swap">
+<style>body{margin:0}@font-face{font-family:'Satoshi';src:url(/_blob/e42a570cd13ba47d25e4388511222a36) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:'Satoshi';src:url(/_blob/437e99e13608fec971fbcaba2e28ba4c) format('woff2');font-weight:700;font-display:swap}@font-face{font-family:'Satoshi';src:url(/_blob/245b1b9ad3b9cc15d25aa264934fa858) format('woff2');font-weight:900;font-display:swap}</style>
+</helmet>
+<div class="site" style="font-family: 'Inter', system-ui, sans-serif; color: #101828">
+
+<dc-import name="Header" active="faq" hint-size="100%,88px"></dc-import>
+
+<!-- EN-TÊTE DE PAGE -->
+<section id="contenu" class="faq-hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Fil d’Ariane"><a href="Main.dc.html">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">FAQ</span></nav>
+    <p class="eyebrow">Questions fréquentes</p>
+    <h1 class="disp h1" style="max-width: 18ch">Vos questions sur Aplomb, nos réponses</h1>
+    <p class="lead" style="margin-top: 16px">Tarifs, modules, réceptionniste IA, facture électronique, mise en place : tout ce que les artisans et entreprises du BTP nous demandent avant de se lancer.</p>
+    <div style="margin-top: 28px">
+      <label class="search-box" for="q-faq">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <span class="sr-only">Rechercher une question</span>
+        <input id="q-faq" type="search" placeholder="Rechercher une question…" value="{{q}}" onChange="{{setQ}}">
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="sec" style="padding-top: clamp(40px, 5vw, 64px)">
+  <div class="wrap">
+    <div class="faq-single">
+      <p class="faq-count" aria-live="polite">{{countLabel}}</p>
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+        <section id="faq-{{g.id}}" class="faq-group" aria-labelledby="faq-h-{{g.id}}">
+          <h2 id="faq-h-{{g.id}}" class="disp"><span class="faq-group-n">{{g.num}}</span>{{g.title}}</h2>
+          <div class="faq">
+            <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+              <details>
+                <summary>{{it.q}}</summary>
+                <p>{{it.a}}</p>
+              </details>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+        <p class="card" style="padding: 24px; font-size: 17px; color: #42526B">Aucune question ne correspond à « {{q}} ». Essayez un autre mot, ou posez-nous directement votre question.</p>
+      </sc-if>
+      <div class="faq-help">
+        <div>
+          <h2 class="disp">Vous ne trouvez pas votre réponse ?</h2>
+          <p>Appelez-nous ou écrivez-nous : on vous répond simplement, sans jargon.</p>
+        </div>
+        <div class="faq-help-act">
+          <a href="Contact.dc.html" class="btn btn-or btn-sm">Poser ma question
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a href="tel:+33640202246" class="faq-help-tel" style="color: #ffffff">06 40 20 22 46</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,220px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  data() {
+    return [
+      { id: "aplomb", title: "Aplomb et les modules", items: [
+        { q: "Qu’est-ce qu’Aplomb ?", a: "Aplomb est un logiciel de gestion sur mesure pour les artisans et entreprises du BTP, conçu et développé à Carcassonne (Aude) par Vivo Partner. Demandes clients, devis, facturation, suivi de chantier, SAV et administratif sont réunis dans une seule application." },
+        { q: "Combien coûte Aplomb ?", a: "Le tarif dépend de votre projet : les modules activés, la taille de votre équipe et vos besoins sur mesure. Après le diagnostic gratuit, vous recevez une proposition claire et chiffrée, sans surprise." },
+        { q: "Peut-on activer seulement certains modules ?", a: "Oui. Vous activez les modules dont vous avez besoin parmi les 7 familles (appels et demandes, devis, facturation, suivi de chantier, réputation, réception et SAV, administratif), et on adapte le reste à votre façon de travailler." },
+        { q: "Est-ce que ça marche sur le chantier ?", a: "Oui. Aplomb fonctionne sur ordinateur, tablette et téléphone. Ce que vous faites sur place est aussitôt visible au bureau." },
+        { q: "Peut-on récupérer mes clients, devis et prix actuels ?", a: "Oui. Pendant la mise en route, on reprend vos fichiers clients, vos devis et vos prix pour que vous ne repartiez pas de zéro." }
+      ] },
+      { id: "receptionniste", title: "Réceptionniste IA", items: [
+        { q: "Sur quels canaux la réceptionniste IA répond-elle ?", a: "Selon les besoins de votre entreprise : téléphone, e-mail, SMS, WhatsApp, Facebook, Messenger, Instagram, LinkedIn, Telegram et le formulaire de votre site. On peut aussi connecter d’autres outils que vous utilisez déjà." },
+        { q: "Répond-elle au nom de mon entreprise ?", a: "Oui. Elle se présente au nom de votre entreprise, sur le même canal que votre client, comprend sa demande et pose les bonnes questions : type de travaux, adresse, délai." },
+        { q: "Que se passe-t-il après l’échange avec le client ?", a: "La fiche client est créée dans Aplomb avec le résumé de l’échange, la visite de chiffrage est ajoutée à votre planning et vous recevez une notification sur votre téléphone." }
+      ] },
+      { id: "facture", title: "Facture électronique", items: [
+        { q: "Aplomb est-il prêt pour la facture électronique ?", a: "Oui. Le module Facturation produit des factures électroniques conformes, y compris les acomptes, situations et soldes. Elles transitent par une plateforme agréée par l’administration fiscale." },
+        { q: "Quand la facture électronique devient-elle obligatoire ?", a: "Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. L’émission devient obligatoire pour les TPE et PME au 1er septembre 2027." },
+        { q: "Mon comptable pourra-t-il travailler avec Aplomb ?", a: "Oui. Le module Administratif collecte et classe les pièces pour votre comptable : il retrouve tout au même endroit." }
+      ] },
+      { id: "sur-mesure", title: "Sur-mesure et mise en place", items: [
+        { q: "Comment se passe le diagnostic gratuit ?", a: "C’est un échange de 30 minutes, sur place dans l’Aude ou en visio. On fait le point sur la façon dont vous recevez vos demandes, faites vos devis, suivez vos chantiers et vos factures. Vous repartez avec vos priorités. Si Aplomb peut vous aider, on vous fait ensuite une démonstration avec vos propres exemples, puis une proposition chiffrée. C’est gratuit et sans engagement." },
+        { q: "Sur mesure, ça veut dire long et cher ?", a: "Non. On part des modules existants d’Aplomb et on les adapte à votre façon de travailler. Votre application est prête en quelques semaines." },
+        { q: "Comment se passe la mise en place ?", a: "En quatre étapes : un échange pour comprendre vos besoins, la conception de votre application, son développement, puis son évolution au fil de votre activité. On vous accompagne à chaque étape." },
+        { q: "Et si le module dont j’ai besoin n’existe pas ?", a: "Décrivez-nous votre besoin depuis la page Sur-mesure : on développe le module et on l’ajoute à votre application." }
+      ] },
+      { id: "vivo-partner", title: "Vivo Partner et zone d’intervention", items: [
+        { q: "Qui développe Aplomb ?", a: "Vivo Partner, partenaire digital des entreprises du BTP basé à Carcassonne, dans l’Aude." },
+        { q: "Intervenez-vous en dehors de Carcassonne ?", a: "Oui. Nous accompagnons les entreprises du BTP dans toute l’Aude (Narbonne, Castelnaudary, Limoux, Lézignan-Corbières) et en Occitanie, sur place ou en visio. Partout ailleurs en France et dans les pays francophones, tout se fait à distance." },
+        { q: "Comment vous contacter ?", a: "Par téléphone au 06 40 20 22 46, par e-mail à benjamin@vivopartner.com, ou depuis le formulaire de la page Contact." }
+      ] }
+    ];
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state || {};
+    var q = s.q || "";
+    var norm = function (x) { return String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+    var nq = norm(q.trim());
+    var total = 0;
+    var groups = this.data().map(function (g, i) {
+      var items = g.items.filter(function (it) { return !nq || norm(it.q + " " + it.a).indexOf(nq) !== -1; });
+      total += items.length;
+      return { id: g.id, title: g.title, num: "0" + (i + 1), items: items };
+    }).filter(function (g) { return g.items.length > 0; });
+    return {
+      q: q,
+      setQ: function (e) { self.setState({ q: e.target.value }); },
+      groups: groups,
+      empty: total === 0,
+      countLabel: nq ? (total === 0 ? "Aucune question trouvée" : total + (total > 1 ? " questions trouvées" : " question trouvée")) : total + " questions, classées par thème"
+    };
+  }
+}
+</script>
+</body>
+</html>

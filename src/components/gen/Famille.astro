@@ -1,0 +1,588 @@
+---
+// Fichier généré par tools/convert.mjs depuis la maquette : ne pas modifier à la main.
+
+const __props = { ...{"famille":"devis"}, ...Astro.props };
+class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState() {} }
+class Component extends DCLogic {
+  pages() {
+    return {
+      appels: { num: "01", label: "Appels & demandes", kw: "Réceptionniste IA pour artisans", href: "/receptionniste-ia/" },
+      devis: { num: "02", label: "Devis", kw: "Logiciel de devis BTP", href: "/aplomb/logiciel-devis-btp/" },
+      facturation: { num: "03", label: "Facturation", kw: "Logiciel de facturation BTP", href: "/aplomb/logiciel-facturation-btp/" },
+      chantier: { num: "04", label: "Suivi de chantier", kw: "Logiciel de suivi de chantier", href: "/aplomb/logiciel-suivi-chantier/" },
+      reputation: { num: "05", label: "Réputation & fidélisation", kw: "Avis Google pour artisans", href: "/aplomb/avis-google-artisan/" },
+      sav: { num: "06", label: "Réception & SAV", kw: "PV de réception de travaux", href: "/aplomb/pv-reception-travaux/" },
+      admin: { num: "07", label: "Administratif", kw: "Gestion administrative BTP", href: "/aplomb/gestion-administrative-btp/" }
+    };
+  }
+  metiers() {
+    return ["Maçonnerie", "Plomberie", "Chauffage et climatisation", "Électricité", "Couverture et zinguerie", "Charpente", "Menuiserie", "Peinture", "Plâtrerie et isolation", "Carrelage", "Paysagisme", "Rénovation tous corps d’état"];
+  }
+  data() {
+    return {
+      devis: {
+        eyebrow: "Logiciel de devis pour artisans du BTP",
+        h1: "Logiciel de devis BTP : faites vos devis à la voix, ils se relancent tout seuls",
+        lead: "Une application de devis pensée pour les artisans : dictez vos ouvrages ou prenez une photo depuis le chantier, le devis se prépare avec vos prix. Les devis sans réponse sont relancés automatiquement.",
+        pitch: "Des devis qui partent vite, et qui reviennent signés.",
+        probTitle: "Faire ses devis le soir, c’est du temps en moins pour vos chantiers",
+        probLead: "Pour beaucoup d’artisans, le devis se fait après la journée de travail, sur un tableur ou un logiciel compliqué. Résultat : des devis qui partent tard, et d’autres qu’on oublie de relancer.",
+        probs: [
+          "Les devis se tapent le soir ou le week-end, après le chantier.",
+          "Les mêmes ouvrages et les mêmes prix sont ressaisis à chaque devis.",
+          "Un devis envoyé tard laisse au client le temps d’aller voir ailleurs.",
+          "Sans relance, les devis sans réponse finissent oubliés."
+        ],
+        modsTitle: "Les fonctionnalités de notre application de devis",
+        mods: [
+          { title: "Devis à la voix ou en photo", desc: "Dictez vos ouvrages ou prenez une photo : le devis se prépare avec vos ouvrages et vos prix, vous n’avez plus qu’à le vérifier.", ia: true },
+          { title: "Relance automatique des devis", desc: "Les devis sans réponse sont relancés au bon moment, sans que vous ayez à y penser." }
+        ],
+        howTitle: "Automatiser vos devis, en trois étapes",
+        how: [
+          { t: "Vous décrivez les travaux", d: "Sur le chantier, vous dictez les ouvrages ou prenez une photo depuis votre téléphone." },
+          { t: "Le devis se prépare", d: "Aplomb reprend vos ouvrages, vos prix et votre mise en page. Vous relisez et ajustez." },
+          { t: "Envoi et relance automatique", d: "Le devis part chez le client. Sans réponse, une relance part au moment que vous avez choisi." }
+        ],
+        gainsTitle: "Ce que l’automatisation des devis change pour vous",
+        gains: [
+          { t: "Moins de soirées au bureau", d: "Le devis se prépare depuis le chantier, à partir de votre voix ou d’une photo." },
+          { t: "Plus de devis signés", d: "Les relances partent toutes seules : plus aucun devis oublié dans un coin." },
+          { t: "Des devis à votre image", d: "Vos ouvrages, vos prix et votre mise en page, adaptés à votre métier." }
+        ],
+        cmpTitle: "Tableur et papier, ou application de devis ?",
+        sans: [
+          "Devis tapé le soir au bureau",
+          "Ouvrages et prix ressaisis à chaque fois",
+          "Relances faites de tête, quand on y pense",
+          "Aucune vue d’ensemble des devis en attente"
+        ],
+        avec: [
+          "Devis préparé depuis le chantier, à la voix ou en photo",
+          "Vos ouvrages et vos prix repris automatiquement",
+          "Relance automatique des devis sans réponse",
+          "Tous vos devis en cours au même endroit"
+        ],
+        metTitle: "Un logiciel de devis pour tous les métiers du BTP",
+        metLead: "Le logiciel de devis s’adapte à vos ouvrages et à votre façon de chiffrer, quel que soit votre corps de métier.",
+        faqTitle: "Questions fréquentes sur le logiciel de devis BTP",
+        faq: [
+          { q: "Comment fonctionne le devis à la voix ?", a: "Vous décrivez les travaux à voix haute ou vous prenez une photo. Aplomb prépare un devis avec vos ouvrages et vos prix. Vous le relisez et l’ajustez avant de l’envoyer." },
+          { q: "Quand les relances de devis partent-elles ?", a: "Tant que le devis n’a pas de réponse, une relance part au moment que vous avez choisi, par exemple quelques jours après l’envoi." },
+          { q: "Puis-je reprendre mes prix et mes anciens devis ?", a: "Oui. Pendant la mise en route, on reprend vos ouvrages, vos prix et vos devis existants pour que vous ne repartiez pas de zéro." },
+          { q: "L’application de devis fonctionne-t-elle sur téléphone ?", a: "Oui. Aplomb fonctionne sur téléphone, tablette et ordinateur : vous préparez le devis sur le chantier et le retrouvez au bureau." }
+        ],
+        othersTitle: "Bien plus qu’une application de devis"
+      },
+      facturation: {
+        eyebrow: "Logiciel de facturation pour le BTP",
+        h1: "Logiciel de facturation BTP, prêt pour la facture électronique",
+        lead: "Acomptes, factures de situation, soldes et relance des impayés : facturez l’avancement de vos chantiers à partir de vos devis, au format de la facture électronique obligatoire.",
+        pitch: "Être payé à temps, au bon format, sans courir après personne.",
+        probTitle: "Facturer un chantier, ce n’est pas facturer un produit",
+        probLead: "Acomptes, situations, retenue de garantie : dans le BTP, la facturation suit l’avancement des travaux. Et avec la réforme de la facture électronique, le format compte aussi.",
+        probs: [
+          "Chaque situation est recalculée à la main à partir du devis.",
+          "Les factures en retard se relancent quand on y pense.",
+          "La facture électronique devient obligatoire : il faut un outil compatible.",
+          "Difficile de savoir d’un coup d’œil ce qu’il reste à encaisser."
+        ],
+        modsTitle: "Les fonctionnalités de notre logiciel de facturation BTP",
+        mods: [
+          { title: "Facture électronique conforme", desc: "Des factures au bon format, prêtes pour la réforme de la facture électronique, transmises via une plateforme agréée." },
+          { title: "Acomptes, situations et soldes", desc: "Facturez l’avancement de vos chantiers simplement, du premier acompte au solde." },
+          { title: "Relance des impayés", desc: "Les factures en retard sont relancées, avec un suivi clair de vos encaissements." }
+        ],
+        howTitle: "Du devis à la facture électronique, en trois étapes",
+        how: [
+          { t: "Le devis est signé", d: "Votre devis devient la base de la facturation, sans ressaisie." },
+          { t: "Vous facturez l’avancement", d: "Acompte, situations puis solde : chaque facture tient compte de ce qui a déjà été facturé." },
+          { t: "La facture part au bon format", d: "Elle transite par une plateforme agréée, et les retards de paiement sont relancés." }
+        ],
+        gainsTitle: "Être payé à temps, sans courir après personne",
+        gains: [
+          { t: "Prêt pour la réforme", d: "Vos factures partent au bon format et transitent par une plateforme agréée par l’administration fiscale." },
+          { t: "Facturation à l’avancement", d: "Du premier acompte au solde, chaque situation part de votre devis, sans ressaisie." },
+          { t: "Moins d’impayés", d: "Les retards sont relancés et vous voyez d’un coup d’œil ce qu’il reste à encaisser." }
+        ],
+        cmpTitle: "Facturation sur tableur, ou logiciel de facturation BTP ?",
+        sans: [
+          "Situations recalculées à la main",
+          "Factures PDF envoyées par e-mail",
+          "Impayés relancés de mémoire",
+          "Encaissements suivis sur un tableur à part"
+        ],
+        avec: [
+          "Situations calculées à partir du devis",
+          "Factures électroniques conformes, via une plateforme agréée",
+          "Relance des factures en retard",
+          "Encaissements suivis au même endroit"
+        ],
+        metTitle: "Une facturation adaptée à chaque métier du BTP",
+        metLead: "Petits dépannages ou chantiers en plusieurs situations : la facturation s’adapte à votre façon de travailler.",
+        faqTitle: "Questions fréquentes sur la facturation BTP et la facture électronique",
+        faq: [
+          { q: "Quand la facture électronique devient-elle obligatoire ?", a: "Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. L’émission devient obligatoire pour les TPE et PME au 1er septembre 2027." },
+          { q: "Qu’est-ce qu’une facture de situation ?", a: "C’est une facture intermédiaire qui correspond à l’avancement réel des travaux. Elle reprend le devis, ce qui a déjà été facturé et ce qu’il reste à facturer jusqu’au solde." },
+          { q: "Aplomb est-il une plateforme agréée ?", a: "Non. Aplomb est une solution compatible : vos factures électroniques transitent par une plateforme agréée par l’administration fiscale, à laquelle Aplomb est raccordé." },
+          { q: "Mon comptable pourra-t-il récupérer mes factures ?", a: "Oui. Avec le module Administratif, factures et justificatifs sont collectés et classés au même endroit pour votre comptable." }
+        ],
+        othersTitle: "Bien plus qu’un logiciel de facturation"
+      },
+      chantier: {
+        eyebrow: "Logiciel de suivi de chantier",
+        h1: "Logiciel de suivi de chantier : planning, pointage et rentabilité en direct",
+        lead: "Une application de suivi de chantier pour les entreprises du BTP : planning des équipes, pointage des heures, commandes, comptes-rendus et photos remontent au bureau, et vous voyez la rentabilité de chaque chantier pendant les travaux.",
+        pitch: "Chaque chantier sous contrôle, du planning à la marge finale.",
+        probTitle: "Quand l’information reste sur le chantier, la marge s’en va",
+        probLead: "Planning sur un tableau blanc, heures notées sur papier, photos éparpillées dans les téléphones : sans outil commun, le bureau découvre les problèmes trop tard.",
+        probs: [
+          "Le planning change et les équipes l’apprennent au dernier moment.",
+          "Les heures sont notées sur papier, puis ressaisies au bureau.",
+          "Les photos de chantier sont dispersées dans les téléphones.",
+          "On découvre qu’un chantier n’était pas rentable une fois terminé."
+        ],
+        modsTitle: "Les fonctionnalités de notre logiciel de suivi de chantier",
+        mods: [
+          { title: "Planning des chantiers et des équipes", desc: "Qui est où, quand, sur quel chantier. Vos équipes le voient sur leur téléphone." },
+          { title: "Pointage des heures", desc: "Vos compagnons pointent leurs heures sur le chantier, tout remonte au bureau." },
+          { title: "Commandes fournisseurs et achats", desc: "Passez vos commandes et suivez vos achats chantier par chantier." },
+          { title: "Compte-rendu de chantier", desc: "Rédigez et partagez vos comptes-rendus depuis le chantier, en quelques minutes." },
+          { title: "Dossier photo horodaté", desc: "Les photos de chantier sont classées et datées automatiquement, prêtes en cas de litige." },
+          { title: "Rentabilité par chantier", desc: "Comparez le devis aux coûts réels et sachez, en direct, si chaque chantier gagne de l’argent." }
+        ],
+        howTitle: "Suivre vos chantiers, en trois étapes",
+        how: [
+          { t: "Vous planifiez", d: "Chantiers et équipes sont placés sur le planning, visible sur le téléphone de chacun." },
+          { t: "Le terrain fait remonter l’info", d: "Heures, achats, photos et comptes-rendus sont saisis sur place et rattachés au bon chantier." },
+          { t: "Vous pilotez la marge", d: "Le devis est comparé aux coûts réels pendant le chantier, pas après." }
+        ],
+        gainsTitle: "Des chantiers suivis, une marge maîtrisée",
+        gains: [
+          { t: "Tout le monde sait où aller", d: "Le planning est à jour sur le téléphone de chaque compagnon." },
+          { t: "Les coûts au bon chantier", d: "Heures et achats sont rattachés à chaque chantier, sans ressaisie au bureau." },
+          { t: "La marge en direct", d: "Vous voyez pendant le chantier, et pas après, s’il est rentable." }
+        ],
+        cmpTitle: "Tableau blanc et papier, ou application de suivi de chantier ?",
+        sans: [
+          "Planning sur un tableau ou un tableur",
+          "Feuilles d’heures ressaisies au bureau",
+          "Photos perdues dans les téléphones",
+          "Rentabilité connue après le chantier"
+        ],
+        avec: [
+          "Planning à jour sur le téléphone de chaque compagnon",
+          "Pointage des heures depuis le chantier",
+          "Dossier photo horodaté, classé par chantier",
+          "Rentabilité suivie pendant les travaux"
+        ],
+        metTitle: "Un suivi de chantier pour tous les métiers du BTP",
+        metLead: "Artisan seul ou entreprise avec plusieurs équipes : le suivi s’adapte à l’organisation de vos chantiers.",
+        faqTitle: "Questions fréquentes sur le logiciel de suivi de chantier",
+        faq: [
+          { q: "Comment mes compagnons utilisent-ils l’application ?", a: "Depuis leur téléphone : ils voient leur planning, pointent leurs heures et ajoutent les photos du chantier." },
+          { q: "Comment est calculée la rentabilité d’un chantier ?", a: "Aplomb compare le montant de votre devis aux coûts réels rattachés au chantier, heures pointées et achats. Vous voyez l’écart pendant les travaux." },
+          { q: "Peut-on gérer plusieurs équipes et plusieurs chantiers ?", a: "Oui. Le planning montre qui est sur quel chantier et quand, pour toutes vos équipes." },
+          { q: "À quoi servent les photos horodatées ?", a: "Elles sont datées et classées par chantier automatiquement : utiles pour les comptes-rendus, la réception et en cas de litige." }
+        ],
+        othersTitle: "Bien plus qu’un logiciel de suivi de chantier"
+      },
+      reputation: {
+        eyebrow: "Avis Google et fidélisation pour artisans",
+        h1: "Plus d’avis Google pour votre entreprise du BTP, et des clients qui reviennent",
+        lead: "Demandez automatiquement un avis Google à vos clients en fin de chantier, et envoyez des rappels de rendez-vous et d’entretien. Votre fiche Google se remplit, votre planning aussi.",
+        pitch: "Des clients qui reviennent, et qui vous recommandent.",
+        probTitle: "Vos clients sont contents, mais ils ne le disent pas en ligne",
+        probLead: "Avant d’appeler un artisan, beaucoup de particuliers regardent ses avis Google. Pourtant, demander un avis à chaque fin de chantier, on n’y pense pas toujours.",
+        probs: [
+          "Les clients contents oublient de laisser un avis.",
+          "Demander un avis à chaque fin de chantier, on n’y pense pas.",
+          "Des rendez-vous manqués, faute de rappel.",
+          "Les entretiens annuels à prévoir passent à la trappe."
+        ],
+        modsTitle: "Les fonctionnalités pour vos avis Google et votre fidélisation",
+        mods: [
+          { title: "Demande d’avis Google", desc: "En fin de chantier, vos clients reçoivent une demande d’avis au bon moment, avec un lien direct vers votre fiche." },
+          { title: "Rappels de rendez-vous et d’entretien", desc: "Vos clients sont prévenus avant chaque rendez-vous et chaque entretien à prévoir." }
+        ],
+        howTitle: "Obtenir des avis Google, en trois étapes",
+        how: [
+          { t: "Le chantier se termine", d: "Le chantier est marqué comme terminé dans Aplomb." },
+          { t: "La demande d’avis part", d: "Le client reçoit un message avec un lien direct vers votre fiche Google." },
+          { t: "Vos clients reviennent", d: "Les rappels de rendez-vous et d’entretien partent au bon moment, année après année." }
+        ],
+        gainsTitle: "Une réputation qui travaille pour vous",
+        gains: [
+          { t: "Plus d’avis Google", d: "La demande part en fin de chantier, quand le travail est encore frais dans l’esprit du client." },
+          { t: "Moins de rendez-vous manqués", d: "Vos clients sont prévenus avant chaque visite." },
+          { t: "Des clients qui reviennent", d: "Les rappels d’entretien remplissent votre planning année après année." }
+        ],
+        cmpTitle: "Demander des avis à la main, ou automatiquement ?",
+        sans: [
+          "Avis demandés de temps en temps, quand on y pense",
+          "Rendez-vous oubliés par le client",
+          "Entretiens annuels notés sur un carnet",
+          "Peu d’avis récents sur votre fiche Google"
+        ],
+        avec: [
+          "Demande d’avis envoyée à chaque fin de chantier",
+          "Rappel automatique avant chaque rendez-vous",
+          "Rappels d’entretien envoyés au bon moment",
+          "Des avis réguliers qui rassurent vos futurs clients"
+        ],
+        metTitle: "Pour les artisans qui travaillent avec des particuliers",
+        metLead: "Particulièrement utile pour les métiers qui ont des entretiens à prévoir : chauffage, climatisation, couverture, ramonage…",
+        faqTitle: "Questions fréquentes sur les avis Google et les rappels clients",
+        faq: [
+          { q: "Quand la demande d’avis est-elle envoyée ?", a: "En fin de chantier, avec un lien direct vers votre fiche Google pour que le client laisse son avis en un clic." },
+          { q: "A-t-on le droit de demander un avis Google à ses clients ?", a: "Oui. En revanche, il ne faut ni offrir de contrepartie, ni choisir uniquement les clients qui laisseront un bon avis. C’est pourquoi la demande part à tous vos clients en fin de chantier." },
+          { q: "Les rappels d’entretien, c’est pour quels métiers ?", a: "Pour tous ceux qui ont un entretien à prévoir : chaudière, climatisation, toiture, ramonage… Vos clients sont prévenus au bon moment." },
+          { q: "Les messages partent-ils par SMS ou par e-mail ?", a: "Selon vos clients : SMS, e-mail ou WhatsApp. On choisit ensemble les canaux et le moment d’envoi pendant la mise en place." }
+        ],
+        othersTitle: "Bien plus qu’un outil d’avis Google"
+      },
+      sav: {
+        eyebrow: "Réception de travaux et SAV dans le BTP",
+        h1: "PV de réception de travaux et levée des réserves, dans une seule application",
+        lead: "Faites signer le procès-verbal de réception sur le chantier, suivez chaque réserve jusqu’à sa levée, la retenue de garantie et l’année de garantie de parfait achèvement, sans rien oublier.",
+        pitch: "Une fin de chantier propre, sans rien oublier.",
+        probTitle: "La fin de chantier, c’est là que tout se joue",
+        probLead: "Un PV papier égaré, une réserve oubliée, une demande de garantie qui traîne : en fin de chantier, les oublis coûtent du temps, de l’argent et la confiance du client.",
+        probs: [
+          "Le PV de réception est rempli sur papier, puis à recopier.",
+          "Les réserves se suivent dans des carnets ou des e-mails.",
+          "La retenue de garantie n’est pas toujours réclamée à temps.",
+          "Les demandes pendant l’année de parfait achèvement s’éparpillent."
+        ],
+        modsTitle: "Les fonctionnalités pour la réception de travaux et le SAV",
+        mods: [
+          { title: "PV de réception et levée des réserves", desc: "Faites signer le PV sur place, suivez les réserves et la retenue de garantie." },
+          { title: "Garantie de parfait achèvement", desc: "Suivez les demandes pendant l’année de garantie, sans rien laisser passer." }
+        ],
+        howTitle: "Une réception de travaux propre, en trois étapes",
+        how: [
+          { t: "Réception sur place", d: "Le PV est rempli sur tablette ou téléphone et signé par le client sur le chantier." },
+          { t: "Les réserves sont suivies", d: "Chaque réserve est notée avec ses photos et suivie jusqu’à sa levée." },
+          { t: "La garantie est tracée", d: "Retenue de garantie et demandes de parfait achèvement sont suivies pendant un an." }
+        ],
+        gainsTitle: "Une fin de chantier propre, sans rien oublier",
+        gains: [
+          { t: "PV signé sur place", d: "Le jour de la réception, tout est signé et enregistré au dossier du chantier." },
+          { t: "Réserves sous contrôle", d: "Chaque réserve est suivie jusqu’à sa levée, avec les photos." },
+          { t: "Garanties suivies", d: "Retenue de garantie et année de parfait achèvement : rien ne vous échappe." }
+        ],
+        cmpTitle: "PV papier, ou PV de réception numérique ?",
+        sans: [
+          "PV papier à scanner et à classer",
+          "Réserves notées sur un carnet",
+          "Retenue de garantie suivie de mémoire",
+          "Demandes de garantie dispersées"
+        ],
+        avec: [
+          "PV signé sur place et enregistré au dossier du chantier",
+          "Chaque réserve suivie avec ses photos",
+          "Retenue de garantie suivie jusqu’à sa libération",
+          "Demandes de parfait achèvement centralisées"
+        ],
+        metTitle: "Pour toutes les entreprises qui réceptionnent des travaux",
+        metLead: "Chez le particulier comme sur un marché privé, la réception et le SAV se gèrent de la même façon.",
+        faqTitle: "Questions fréquentes sur le PV de réception et le SAV",
+        faq: [
+          { q: "Le client peut-il signer le PV de réception sur place ?", a: "Oui, le PV de réception se signe directement sur le chantier, depuis un téléphone ou une tablette." },
+          { q: "Qu’est-ce que la levée des réserves ?", a: "À la réception, le client peut signaler des défauts : ce sont les réserves. Leur levée confirme qu’ils ont été corrigés. Aplomb suit chaque réserve, avec photos, jusqu’à sa levée." },
+          { q: "Qu’est-ce que la retenue de garantie ?", a: "C’est une part du prix, au maximum 5 % du montant des travaux, que le client peut retenir pour garantir la levée des réserves. Elle est libérée un an après la réception, sauf opposition motivée. Aplomb vous rappelle l’échéance." },
+          { q: "Qu’est-ce que la garantie de parfait achèvement ?", a: "Pendant un an après la réception, l’entreprise doit réparer les désordres signalés par le client. Aplomb suit chaque demande jusqu’à sa résolution." }
+        ],
+        othersTitle: "Bien plus qu’un PV de réception"
+      },
+      admin: {
+        eyebrow: "Gestion administrative pour artisans du BTP",
+        h1: "Gestion administrative BTP : attestations, décennale et pièces comptables à jour",
+        lead: "Suivez l’échéance de vos attestations, de votre assurance décennale et de votre Kbis, et transmettez à votre comptable des factures et justificatifs déjà classés.",
+        pitch: "La paperasse rangée, à jour, prête à transmettre.",
+        probTitle: "La paperasse, c’est ce qui vous garde au bureau le soir",
+        probLead: "Attestations à renouveler, justificatifs à retrouver, comptable qui relance : l’administratif prend du temps et ne se voit jamais sur le chantier.",
+        probs: [
+          "Une attestation expirée peut bloquer un chantier ou un paiement.",
+          "Les justificatifs sont éparpillés entre e-mails, papiers et téléphone.",
+          "Le comptable relance pour des pièces manquantes.",
+          "Les fins de mois passent à chercher des documents."
+        ],
+        modsTitle: "Les fonctionnalités pour votre gestion administrative",
+        mods: [
+          { title: "Suivi des documents légaux", desc: "Attestations, assurances, Kbis : vous êtes prévenu avant chaque échéance." },
+          { title: "Pièces pour le comptable", desc: "Factures et justificatifs sont collectés et classés pour votre comptable." }
+        ],
+        howTitle: "Une gestion administrative à jour, en trois étapes",
+        how: [
+          { t: "Vos documents sont enregistrés", d: "Attestations, assurances, Kbis : chaque document est enregistré avec sa date d’échéance." },
+          { t: "Vous êtes prévenu à temps", d: "Une alerte arrive avant chaque échéance, le temps de renouveler." },
+          { t: "Le comptable reçoit tout", d: "Factures et justificatifs sont classés au fil de l’eau, prêts à transmettre." }
+        ],
+        gainsTitle: "Moins de paperasse, plus de temps sur vos chantiers",
+        gains: [
+          { t: "Plus de document expiré", d: "Une alerte arrive avant chaque échéance, le temps de renouveler." },
+          { t: "Un comptable qui a tout", d: "Les pièces sont classées au fil de l’eau, prêtes à transmettre." },
+          { t: "Moins de temps au bureau", d: "Fini les fins de mois à chercher des justificatifs." }
+        ],
+        cmpTitle: "Classeurs et e-mails, ou gestion administrative centralisée ?",
+        sans: [
+          "Échéances notées dans un agenda, ou pas du tout",
+          "Documents rangés entre classeurs et e-mails",
+          "Pièces comptables cherchées en fin de mois",
+          "Relances du comptable"
+        ],
+        avec: [
+          "Alerte avant chaque échéance",
+          "Tous les documents au même endroit",
+          "Pièces classées au fil de l’eau",
+          "Un comptable qui retrouve tout"
+        ],
+        metTitle: "Pour toutes les entreprises du BTP",
+        metLead: "Du micro-entrepreneur à la PME, chaque entreprise du bâtiment a des attestations et des assurances à tenir à jour.",
+        faqTitle: "Questions fréquentes sur la gestion administrative BTP",
+        faq: [
+          { q: "Quels documents peut-on suivre ?", a: "Les attestations, les assurances (décennale, responsabilité civile), le Kbis… et tous les documents dont vous voulez suivre l’échéance." },
+          { q: "Pourquoi suivre l’échéance de l’assurance décennale ?", a: "Les informations de votre assurance décennale doivent figurer sur vos devis et factures, et vos clients peuvent vous demander l’attestation. Suivre son échéance vous évite de travailler avec une attestation expirée." },
+          { q: "Comment mon comptable récupère-t-il les pièces ?", a: "Factures et justificatifs sont classés au même endroit, prêts à lui être transmis." },
+          { q: "Aplomb remplace-t-il mon comptable ?", a: "Non. Aplomb vous aide à lui transmettre des pièces complètes et bien classées. Votre comptable garde son rôle." }
+        ],
+        othersTitle: "Bien plus qu’un outil administratif"
+      }
+    };
+  }
+  renderVals() {
+    var id = this.props.famille ?? "devis";
+    var all = this.data();
+    var d = all[id] || all.devis;
+    var pages = this.pages();
+    var p = pages[id] || pages.devis;
+    var k = parseInt(p.num, 10);
+    var f = {
+      label: p.label, kw: p.kw, num: p.num,
+      eyebrow: d.eyebrow, h1: d.h1, lead: d.lead, pitch: d.pitch,
+      probTitle: d.probTitle, probLead: d.probLead, probs: d.probs,
+      modsTitle: d.modsTitle,
+      mods: d.mods.map(function (m, i) { return { title: m.title, desc: m.desc, ia: !!m.ia, n: "0" + (i + 1) }; }),
+      howTitle: d.howTitle,
+      how: d.how.map(function (h, i) { return { t: h.t, d: h.d, n: String(i + 1) }; }),
+      gainsTitle: d.gainsTitle, gains: d.gains,
+      cmpTitle: d.cmpTitle, sans: d.sans, avec: d.avec,
+      metTitle: d.metTitle, metLead: d.metLead,
+      faqTitle: d.faqTitle, faq: d.faq,
+      othersTitle: d.othersTitle,
+      ef: id === "facturation",
+      i2: k === 2, i3: k === 3, i4: k === 4, i5: k === 5, i6: k === 6, i7: k === 7
+    };
+    var others = Object.keys(pages).filter(function (x) { return x !== id; }).map(function (x) { return pages[x]; });
+    return { f: f, others: others, metiers: this.metiers() };
+  }
+}
+const v = new Component(__props).renderVals() || {};
+---
+<div class="site" style="font-family: 'Inter', system-ui, sans-serif; color: #101828; background: transparent">
+
+<!-- 1. EN-TÊTE : mot-clé d’abord, Aplomb en mention -->
+<section id="contenu" class="fp-hero">
+  <div class="wrap fp-hero-in">
+    <div class="fp-hero-tx">
+      <nav class="crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">›</span><a href="/aplomb/modules/">Modules</a><span aria-hidden="true">›</span><span aria-current="page">{v.f.kw}</span></nav>
+      <p class="eyebrow">{v.f.eyebrow}</p>
+      <h1 class="disp h1">{v.f.h1}</h1>
+      <p class="lead" style="margin-top: 18px">{v.f.lead}</p>
+      <div class="fp-actions">
+        <a href="#contact" class="btn btn-or">Réserver mon diagnostic gratuit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href="#comment" class="btn btn-out">Comment ça marche</a>
+      </div>
+      <p class="fp-note">Un module d’<a href="/">Aplomb</a>, le logiciel de gestion sur mesure pour les artisans et entreprises du BTP, conçu à Carcassonne.</p>
+    </div>
+    <div class="fp-mock" aria-hidden="true">
+      <div class="fp-mock-top">
+        <span class="fp-mock-ic">
+          {(v.f.i2) && (<Fragment><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg></Fragment>)}
+          {(v.f.i3) && (<Fragment><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></Fragment>)}
+          {(v.f.i4) && (<Fragment><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20"></path><path d="M4 18v-3a8 8 0 0 1 16 0v3"></path><path d="M10 7V4h4v3"></path></svg></Fragment>)}
+          {(v.f.i5) && (<Fragment><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></svg></Fragment>)}
+          {(v.f.i6) && (<Fragment><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg></Fragment>)}
+          {(v.f.i7) && (<Fragment><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></Fragment>)}
+        </span>
+        <span class="fp-mock-t"><span>Aplomb</span><strong>{v.f.label}</strong></span>
+      </div>
+      <ul class="fp-mock-list">
+        {(v.f.mods || []).map((m) => (<Fragment>
+          <li><span>{m.title}</span><span class="fp-on">Activé</span></li>
+        </Fragment>))}
+      </ul>
+      <p class="fp-mock-foot">{v.f.pitch}</p>
+      {(v.f.ef) && (<Fragment>
+        <span class="mcard-tape fp-tape"><img src="/images/label-solution-compatible-facturation-electronique.png" alt="" width="900" height="387"></span>
+      </Fragment>)}
+    </div>
+  </div>
+</section>
+
+<!-- 2. LE PROBLÈME -->
+<section class="sec fp-white">
+  <div class="wrap fp-split">
+    <div>
+      <p class="eyebrow">Le constat</p>
+      <h2 class="disp h2">{v.f.probTitle}</h2>
+      <p class="fp-p">{v.f.probLead}</p>
+    </div>
+    <ul class="fp-prob">
+      {(v.f.probs || []).map((p) => (<Fragment>
+        <li><span class="fp-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>{p}</span></li>
+      </Fragment>))}
+    </ul>
+  </div>
+</section>
+
+<!-- 3. LES FONCTIONNALITÉS -->
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Fonctionnalités</p>
+    <h2 class="disp h2" style="max-width: 28ch">{v.f.modsTitle}</h2>
+    <div class="fp-mods">
+      {(v.f.mods || []).map((m) => (<Fragment>
+        <article class="card fp-mod">
+          <span class="fp-mod-n">{m.n}</span>
+          <h3>{m.title}{(m.ia) && (<Fragment><span class="tag tag-or">IA</span></Fragment>)}</h3>
+          <p>{m.desc}</p>
+        </article>
+      </Fragment>))}
+    </div>
+  </div>
+</section>
+
+<!-- 4. COMMENT ÇA MARCHE -->
+<section id="comment" class="sec fp-white">
+  <div class="wrap">
+    <p class="eyebrow">Comment ça marche</p>
+    <h2 class="disp h2" style="max-width: 26ch">{v.f.howTitle}</h2>
+    <ol class="fp-how">
+      {(v.f.how || []).map((h) => (<Fragment>
+        <li>
+          <span class="fp-how-n" aria-hidden="true">{h.n}</span>
+          <div><h3>{h.t}</h3><p>{h.d}</p></div>
+        </li>
+      </Fragment>))}
+    </ol>
+  </div>
+</section>
+
+<!-- 5. CE QUE ÇA CHANGE -->
+<section class="fp-gain">
+  <div class="wrap">
+    <p class="eyebrow">Ce que ça change pour vous</p>
+    <h2 class="disp h2" style="max-width: 24ch">{v.f.gainsTitle}</h2>
+    <div class="fp-gain-grid">
+      {(v.f.gains || []).map((g) => (<Fragment>
+        <div class="fp-gain-it">
+          <span class="ic-or" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+          <h3 class="disp">{g.t}</h3>
+          <p>{g.d}</p>
+        </div>
+      </Fragment>))}
+    </div>
+  </div>
+</section>
+
+<!-- 6. AVANT / APRÈS -->
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Avant / après</p>
+    <h2 class="disp h2" style="max-width: 26ch">{v.f.cmpTitle}</h2>
+    <div class="fp-cmp">
+      <div class="fp-cmp-col fp-cmp-sans">
+        <h3>Sans outil adapté</h3>
+        <ul>
+          {(v.f.sans || []).map((s) => (<Fragment>
+            <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>{s}</span></li>
+          </Fragment>))}
+        </ul>
+      </div>
+      <div class="fp-cmp-col fp-cmp-avec">
+        <h3>Avec Aplomb</h3>
+        <ul>
+          {(v.f.avec || []).map((a) => (<Fragment>
+            <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span>{a}</span></li>
+          </Fragment>))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. POUR QUELS MÉTIERS -->
+<section class="sec fp-white">
+  <div class="wrap fp-split">
+    <div>
+      <p class="eyebrow">Pour quels métiers</p>
+      <h2 class="disp h2">{v.f.metTitle}</h2>
+      <p class="fp-p">{v.f.metLead}</p>
+    </div>
+    <ul class="fp-met">
+      {(v.metiers || []).map((m) => (<Fragment>
+        <li>{m}</li>
+      </Fragment>))}
+    </ul>
+  </div>
+</section>
+
+<!-- FACTURE ÉLECTRONIQUE (page Facturation) -->
+{(v.f.ef) && (<Fragment>
+<section style="padding-top: clamp(48px, 6vw, 80px)">
+  <div class="wrap">
+    <div id="e-facture" class="ef-band" style="position: relative">
+      <span class="mcard-tape ef-corner"><img src="/images/label-solution-compatible-facturation-electronique.png" alt="Label Solution compatible – Facturation électronique" width="900" height="387"></span>
+      <span class="ef-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B2F6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="m8.5 14.5 2.5 2.5 4.5-5"></path></svg></span>
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+        <h2 class="disp" style="font-size: clamp(26px, 2.8vw, 36px); color: #FFFFFF">Facture électronique obligatoire : votre facturation est déjà prête.</h2>
+        <p style="color: #D3DBEA; font-size: 17px; line-height: 1.6; max-width: 56ch">Vos factures, acomptes, situations et soldes partent au bon format et transitent par une plateforme agréée par l’administration fiscale, sans changer vos habitudes.</p>
+      </div>
+      <ol class="ef-steps">
+        <li><strong>1er septembre 2026</strong><span>Réception obligatoire pour toutes les entreprises</span><em>En vigueur</em></li>
+        <li><strong>1er septembre 2027</strong><span>Émission obligatoire pour les TPE et PME</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</Fragment>)}
+
+<!-- 8. QUESTIONS -->
+<section class="sec">
+  <div class="wrap fp-faq">
+    <div>
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2 class="disp h2">{v.f.faqTitle}</h2>
+      <a href="/faq/" class="btn btn-out btn-sm" style="margin-top: 8px">Voir toute la FAQ</a>
+    </div>
+    <div class="faq">
+      {(v.f.faq || []).map((q) => (<Fragment>
+        <details>
+          <summary>{q.q}</summary>
+          <p>{q.a}</p>
+        </details>
+      </Fragment>))}
+    </div>
+  </div>
+</section>
+
+<!-- 9. LA SUITE APLOMB -->
+<section style="padding-bottom: clamp(40px, 6vw, 80px)">
+  <div class="wrap">
+    <p class="eyebrow">La suite Aplomb</p>
+    <h2 class="disp fp-h3">{v.f.othersTitle}</h2>
+    <p class="fp-p" style="margin-bottom: 20px">Aplomb réunit toute la gestion de votre entreprise dans une seule application. Activez seulement ce dont vous avez besoin.</p>
+    <div class="fp-others">
+      {(v.others || []).map((o) => (<Fragment>
+        <a href={o.href} class="fp-other"><span class="fp-other-n">{o.num}</span>{o.kw}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </Fragment>))}
+      <a href="/aplomb/modules/" class="fp-other fp-other-all">Tous les modules<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+</div>

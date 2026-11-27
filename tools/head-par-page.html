@@ -1,0 +1,436 @@
+<!--
+  Balises <head> à intégrer dans le vrai site Aplomb / Vivo Partner — 15 pages.
+  Mise à jour : 27 novembre 2026.
+
+  Adresses retenues (à reprendre telles quelles sur le site en ligne) :
+    /aplomb/                              Accueil Aplomb            (maquette : Main)
+    /aplomb/modules/                      Catalogue des modules     (Modules)
+    /aplomb/logiciel-devis-btp/           Devis                     (FamilleDevis)
+    /aplomb/logiciel-facturation-btp/     Facturation               (FamilleFacturation)
+    /aplomb/logiciel-suivi-chantier/      Suivi de chantier         (FamilleChantier)
+    /aplomb/avis-google-artisan/          Réputation & fidélisation (FamilleReputation)
+    /aplomb/pv-reception-travaux/         Réception & SAV           (FamilleSAV)
+    /aplomb/gestion-administrative-btp/   Administratif             (FamilleAdministratif)
+
+  Pages d’atterrissage : chaque page « famille » vise sa propre recherche Google, pas le nom Aplomb.
+    Devis        → logiciel de devis BTP, application devis artisan, automatisation des devis, relance devis
+    Facturation  → logiciel facturation BTP, facture électronique artisan, facture de situation, relance impayés
+    Chantier     → logiciel suivi de chantier, application planning chantier, pointage des heures, rentabilité chantier
+    Réputation   → avis Google artisan, demande d’avis automatique, rappel entretien client
+    SAV          → PV de réception de travaux, levée des réserves, retenue de garantie, parfait achèvement
+    Administratif→ gestion administrative BTP, suivi attestation décennale, pièces pour le comptable
+  Le mot-clé principal est dans l’adresse, le <title>, le H1, le premier paragraphe et au moins un H2.
+  Ne pas créer d’autre page qui vise le même mot-clé (sinon les deux pages se font concurrence).
+    /receptionniste-ia/                   Réceptionniste IA (famille Appels & demandes)
+    /aplomb/sur-mesure/                   Sur-mesure
+    /a-propos/  /contact/  /faq/  /mentions-legales/  /confidentialite/
+
+  Règles :
+  - Chaque page garde son <title> et sa meta description uniques ci-dessous.
+  - Le bloc « COMMUN » se colle sur toutes les pages, en plus du bloc de la page.
+  - Les liens internes de la maquette (Main.dc.html, FamilleDevis.dc.html…) deviennent les adresses ci-dessus.
+  - Valeurs entre crochets à compléter. Si le domaine change, remplacer https://vivopartner.com partout.
+-->
+
+<!-- ===================== COMMUN · à mettre sur toutes les pages ===================== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0B2F6B">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Vivo Partner · Aplomb">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" href="/fonts/Satoshi-Bold.woff2" type="font/woff2" crossorigin>
+
+<!-- ===================== ACCUEIL · /aplomb/ ===================== -->
+<title>Aplomb · Logiciel de gestion BTP sur mesure à Carcassonne (Aude) | Vivo Partner</title>
+<meta name="description" content="Devis, facture électronique, chantier, réceptionniste IA : Aplomb réunit la gestion de votre entreprise du BTP dans une seule application, conçue à Carcassonne.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aplomb · Toute votre entreprise BTP, dans une seule application">
+<meta property="og:description" content="Logiciel de gestion sur mesure pour les artisans et entreprises du BTP, conçu à Carcassonne (Aude) par Vivo Partner.">
+<meta property="og:url" content="https://vivopartner.com/aplomb/">
+<meta property="og:image" content="https://vivopartner.com/images/logiciel-gestion-btp-chantier-carcassonne.jpg">
+<link rel="preload" as="image" href="/images/logiciel-gestion-btp-chantier-carcassonne.jpg" fetchpriority="high">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://vivopartner.com/#entreprise",
+      "name": "Vivo Partner",
+      "url": "https://vivopartner.com/",
+      "logo": "https://vivopartner.com/images/vp-lockup.png",
+      "image": "https://vivopartner.com/images/bureaux-vivo-partner-carcassonne.jpg",
+      "description": "Partenaire digital des entreprises du BTP basé à Carcassonne (Aude), éditeur du logiciel de gestion sur mesure Aplomb.",
+      "telephone": "+33640202246",
+      "email": "benjamin@vivopartner.com",
+      "founder": { "@type": "Person", "name": "Benjamin Vivo" },
+      "identifier": { "@type": "PropertyValue", "propertyID": "SIRET", "value": "10153879100019" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Carcassonne", "postalCode": "[CODE POSTAL]", "addressRegion": "Occitanie", "addressCountry": "FR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": 43.21300, "longitude": 2.35360 },
+      "areaServed": [
+        { "@type": "City", "name": "Carcassonne" },
+        { "@type": "City", "name": "Narbonne" },
+        { "@type": "City", "name": "Castelnaudary" },
+        { "@type": "City", "name": "Limoux" },
+        { "@type": "City", "name": "Lézignan-Corbières" },
+        { "@type": "AdministrativeArea", "name": "Aude" },
+        { "@type": "AdministrativeArea", "name": "Occitanie" },
+        { "@type": "Country", "name": "France" }
+      ],
+      "knowsAbout": ["logiciel de gestion BTP", "réceptionniste IA", "facture électronique", "développement de logiciel sur mesure"],
+      "sameAs": ["[URL fiche Google Business Profile]", "[URL LinkedIn]"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vivopartner.com/#site",
+      "url": "https://vivopartner.com/",
+      "name": "Vivo Partner · Aplomb",
+      "inLanguage": "fr",
+      "publisher": { "@id": "https://vivopartner.com/#entreprise" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://vivopartner.com/aplomb/#logiciel",
+      "name": "Aplomb",
+      "url": "https://vivopartner.com/aplomb/",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Logiciel de gestion BTP",
+      "operatingSystem": "Web, iOS, Android",
+      "inLanguage": "fr",
+      "description": "Application de gestion sur mesure pour les entreprises du BTP : appels et demandes (réceptionniste IA), devis, facturation électronique, suivi de chantier, réputation et fidélisation, réception et SAV, administratif.",
+      "featureList": "Réceptionniste IA, Prise de rendez-vous en ligne, Centralisation des demandes, Devis à la voix ou en photo, Relance automatique des devis, Facture électronique conforme, Acomptes situations et soldes, Relance des impayés, Planning des chantiers et des équipes, Pointage des heures, Commandes fournisseurs, Rentabilité par chantier, Dossier photo horodaté, Demande d’avis Google, Rappels de rendez-vous et d’entretien, PV de réception et levée des réserves, Garantie de parfait achèvement, Suivi des documents légaux, Pièces pour le comptable",
+      "publisher": { "@id": "https://vivopartner.com/#entreprise" }
+    }
+  ]
+}
+</script>
+
+<!-- ===================== MODULES · /aplomb/modules/ ===================== -->
+<title>Modules de gestion BTP : devis, facturation, chantier | Aplomb Carcassonne</title>
+<meta name="description" content="20 modules en 7 familles pour le BTP : réceptionniste IA, devis à la voix, facture électronique, planning et rentabilité de chantier, SAV, administratif.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/modules/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les modules d’Aplomb, logiciel de gestion BTP">
+<meta property="og:description" content="Activez les modules dont vous avez besoin, on adapte le reste à votre façon de travailler.">
+<meta property="og:url" content="https://vivopartner.com/aplomb/modules/">
+<meta property="og:image" content="https://vivopartner.com/images/logiciel-btp-chef-de-chantier-tablette.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Modules", "item": "https://vivopartner.com/aplomb/modules/" } ] },
+    { "@type": "ItemList", "name": "Les 7 familles de modules Aplomb", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Appels & demandes", "url": "https://vivopartner.com/receptionniste-ia/" },
+      { "@type": "ListItem", "position": 2, "name": "Devis", "url": "https://vivopartner.com/aplomb/logiciel-devis-btp/" },
+      { "@type": "ListItem", "position": 3, "name": "Facturation", "url": "https://vivopartner.com/aplomb/logiciel-facturation-btp/" },
+      { "@type": "ListItem", "position": 4, "name": "Suivi de chantier", "url": "https://vivopartner.com/aplomb/logiciel-suivi-chantier/" },
+      { "@type": "ListItem", "position": 5, "name": "Réputation & fidélisation", "url": "https://vivopartner.com/aplomb/avis-google-artisan/" },
+      { "@type": "ListItem", "position": 6, "name": "Réception & SAV", "url": "https://vivopartner.com/aplomb/pv-reception-travaux/" },
+      { "@type": "ListItem", "position": 7, "name": "Administratif", "url": "https://vivopartner.com/aplomb/gestion-administrative-btp/" } ] }
+  ]
+}
+</script>
+
+<!-- ===================== LOGICIEL DE DEVIS BTP · /aplomb/logiciel-devis-btp/ ===================== -->
+<title>Logiciel de devis BTP et application de devis pour artisans | Aplomb</title>
+<meta name="description" content="Logiciel de devis BTP pour artisans : dictez vos ouvrages ou prenez une photo, le devis se prépare avec vos prix. Relance automatique des devis sans réponse.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/logiciel-devis-btp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Logiciel de devis BTP : faites vos devis à la voix, ils se relancent tout seuls">
+<meta property="og:description" content="Logiciel de devis BTP pour artisans : dictez vos ouvrages ou prenez une photo, le devis se prépare avec vos prix. Relance automatique des devis sans réponse.">
+<meta property="og:url" content="https://vivopartner.com/aplomb/logiciel-devis-btp/">
+<meta property="og:image" content="https://vivopartner.com/images/artisan-btp-tablette-logiciel-aplomb.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Modules", "item": "https://vivopartner.com/aplomb/modules/" },
+      { "@type": "ListItem", "position": 3, "name": "Logiciel de devis BTP", "item": "https://vivopartner.com/aplomb/logiciel-devis-btp/" } ] },
+    { "@type": "Service", "name": "Logiciel de devis BTP", "serviceType": "Application de devis pour artisans : devis à la voix ou en photo, automatisation et relance automatique des devis", "url": "https://vivopartner.com/aplomb/logiciel-devis-btp/", "provider": { "@id": "https://vivopartner.com/#entreprise" }, "isRelatedTo": { "@id": "https://vivopartner.com/aplomb/#logiciel" }, "areaServed": { "@type": "Country", "name": "France" } },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Comment fonctionne le devis à la voix ?", "acceptedAnswer": { "@type": "Answer", "text": "Vous décrivez les travaux à voix haute ou vous prenez une photo. Aplomb prépare un devis avec vos ouvrages et vos prix. Vous le relisez et l’ajustez avant de l’envoyer." } },
+      { "@type": "Question", "name": "Quand les relances de devis partent-elles ?", "acceptedAnswer": { "@type": "Answer", "text": "Tant que le devis n’a pas de réponse, une relance part au moment que vous avez choisi, par exemple quelques jours après l’envoi." } },
+      { "@type": "Question", "name": "Puis-je reprendre mes prix et mes anciens devis ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Pendant la mise en route, on reprend vos ouvrages, vos prix et vos devis existants pour que vous ne repartiez pas de zéro." } },
+      { "@type": "Question", "name": "L’application de devis fonctionne-t-elle sur téléphone ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Aplomb fonctionne sur téléphone, tablette et ordinateur : vous préparez le devis sur le chantier et le retrouvez au bureau." } } ] }
+  ]
+}
+</script>
+
+<!-- ===================== LOGICIEL DE FACTURATION BTP · /aplomb/logiciel-facturation-btp/ ===================== -->
+<title>Logiciel de facturation BTP et facture électronique | Aplomb</title>
+<meta name="description" content="Logiciel de facturation BTP : acomptes, factures de situation, soldes et relance des impayés. Factures électroniques conformes via une plateforme agréée.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/logiciel-facturation-btp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Logiciel de facturation BTP, prêt pour la facture électronique">
+<meta property="og:description" content="Logiciel de facturation BTP : acomptes, factures de situation, soldes et relance des impayés. Factures électroniques conformes via une plateforme agréée.">
+<meta property="og:url" content="https://vivopartner.com/aplomb/logiciel-facturation-btp/">
+<meta property="og:image" content="https://vivopartner.com/images/logiciel-gestion-btp-bureau-chantier.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Modules", "item": "https://vivopartner.com/aplomb/modules/" },
+      { "@type": "ListItem", "position": 3, "name": "Logiciel de facturation BTP", "item": "https://vivopartner.com/aplomb/logiciel-facturation-btp/" } ] },
+    { "@type": "Service", "name": "Logiciel de facturation BTP", "serviceType": "Facture électronique conforme, factures d’acompte, de situation et de solde, relance des impayés", "url": "https://vivopartner.com/aplomb/logiciel-facturation-btp/", "provider": { "@id": "https://vivopartner.com/#entreprise" }, "isRelatedTo": { "@id": "https://vivopartner.com/aplomb/#logiciel" }, "areaServed": { "@type": "Country", "name": "France" } },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Quand la facture électronique devient-elle obligatoire ?", "acceptedAnswer": { "@type": "Answer", "text": "Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. L’émission devient obligatoire pour les TPE et PME au 1er septembre 2027." } },
+      { "@type": "Question", "name": "Qu’est-ce qu’une facture de situation ?", "acceptedAnswer": { "@type": "Answer", "text": "C’est une facture intermédiaire qui correspond à l’avancement réel des travaux. Elle reprend le devis, ce qui a déjà été facturé et ce qu’il reste à facturer jusqu’au solde." } },
+      { "@type": "Question", "name": "Aplomb est-il une plateforme agréée ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Aplomb est une solution compatible : vos factures électroniques transitent par une plateforme agréée par l’administration fiscale, à laquelle Aplomb est raccordé." } },
+      { "@type": "Question", "name": "Mon comptable pourra-t-il récupérer mes factures ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Avec le module Administratif, factures et justificatifs sont collectés et classés au même endroit pour votre comptable." } } ] }
+  ]
+}
+</script>
+
+<!-- ===================== LOGICIEL DE SUIVI DE CHANTIER · /aplomb/logiciel-suivi-chantier/ ===================== -->
+<title>Logiciel de suivi de chantier BTP : planning et pointage | Aplomb</title>
+<meta name="description" content="Logiciel de suivi de chantier BTP : planning des équipes, pointage des heures, commandes, photos horodatées et rentabilité de chaque chantier en direct.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/logiciel-suivi-chantier/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Logiciel de suivi de chantier : planning, pointage et rentabilité en direct">
+<meta property="og:description" content="Logiciel de suivi de chantier BTP : planning des équipes, pointage des heures, commandes, photos horodatées et rentabilité de chaque chantier en direct.">
+<meta property="og:url" content="https://vivopartner.com/aplomb/logiciel-suivi-chantier/">
+<meta property="og:image" content="https://vivopartner.com/images/logiciel-btp-chef-de-chantier-tablette.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Modules", "item": "https://vivopartner.com/aplomb/modules/" },
+      { "@type": "ListItem", "position": 3, "name": "Logiciel de suivi de chantier", "item": "https://vivopartner.com/aplomb/logiciel-suivi-chantier/" } ] },
+    { "@type": "Service", "name": "Logiciel de suivi de chantier", "serviceType": "Planning de chantier et des équipes, pointage des heures, commandes fournisseurs, compte-rendu, photos horodatées, rentabilité par chantier", "url": "https://vivopartner.com/aplomb/logiciel-suivi-chantier/", "provider": { "@id": "https://vivopartner.com/#entreprise" }, "isRelatedTo": { "@id": "https://vivopartner.com/aplomb/#logiciel" }, "areaServed": { "@type": "Country", "name": "France" } },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Comment mes compagnons utilisent-ils l’application ?", "acceptedAnswer": { "@type": "Answer", "text": "Depuis leur téléphone : ils voient leur planning, pointent leurs heures et ajoutent les photos du chantier." } },
+      { "@type": "Question", "name": "Comment est calculée la rentabilité d’un chantier ?", "acceptedAnswer": { "@type": "Answer", "text": "Aplomb compare le montant de votre devis aux coûts réels rattachés au chantier, heures pointées et achats. Vous voyez l’écart pendant les travaux." } },
+      { "@type": "Question", "name": "Peut-on gérer plusieurs équipes et plusieurs chantiers ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Le planning montre qui est sur quel chantier et quand, pour toutes vos équipes." } },
+      { "@type": "Question", "name": "À quoi servent les photos horodatées ?", "acceptedAnswer": { "@type": "Answer", "text": "Elles sont datées et classées par chantier automatiquement : utiles pour les comptes-rendus, la réception et en cas de litige." } } ] }
+  ]
+}
+</script>
+
+<!-- ===================== AVIS GOOGLE POUR ARTISANS · /aplomb/avis-google-artisan/ ===================== -->
+<title>Avis Google pour artisans : demande d’avis automatique | Aplomb</title>
+<meta name="description" content="Obtenez plus d’avis Google : demande d’avis automatique en fin de chantier, rappels de rendez-vous et d’entretien pour les artisans du BTP.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/avis-google-artisan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plus d’avis Google pour votre entreprise du BTP, et des clients qui reviennent">
+<meta property="og:description" content="Obtenez plus d’avis Google : demande d’avis automatique en fin de chantier, rappels de rendez-vous et d’entretien pour les artisans du BTP.">
+<meta property="og:url" content="https://vivopartner.com/aplomb/avis-google-artisan/">
+<meta property="og:image" content="https://vivopartner.com/images/logiciel-gestion-btp-chantier-carcassonne.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Modules", "item": "https://vivopartner.com/aplomb/modules/" },
+      { "@type": "ListItem", "position": 3, "name": "Avis Google pour artisans", "item": "https://vivopartner.com/aplomb/avis-google-artisan/" } ] },
+    { "@type": "Service", "name": "Demande d’avis Google automatique pour artisans", "serviceType": "Demande d’avis Google en fin de chantier, rappels de rendez-vous et d’entretien", "url": "https://vivopartner.com/aplomb/avis-google-artisan/", "provider": { "@id": "https://vivopartner.com/#entreprise" }, "isRelatedTo": { "@id": "https://vivopartner.com/aplomb/#logiciel" }, "areaServed": { "@type": "Country", "name": "France" } },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Quand la demande d’avis est-elle envoyée ?", "acceptedAnswer": { "@type": "Answer", "text": "En fin de chantier, avec un lien direct vers votre fiche Google pour que le client laisse son avis en un clic." } },
+      { "@type": "Question", "name": "A-t-on le droit de demander un avis Google à ses clients ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. En revanche, il ne faut ni offrir de contrepartie, ni choisir uniquement les clients qui laisseront un bon avis. C’est pourquoi la demande part à tous vos clients en fin de chantier." } },
+      { "@type": "Question", "name": "Les rappels d’entretien, c’est pour quels métiers ?", "acceptedAnswer": { "@type": "Answer", "text": "Pour tous ceux qui ont un entretien à prévoir : chaudière, climatisation, toiture, ramonage… Vos clients sont prévenus au bon moment." } },
+      { "@type": "Question", "name": "Les messages partent-ils par SMS ou par e-mail ?", "acceptedAnswer": { "@type": "Answer", "text": "Selon vos clients : SMS, e-mail ou WhatsApp. On choisit ensemble les canaux et le moment d’envoi pendant la mise en place." } } ] }
+  ]
+}
+</script>
+
+<!-- ===================== PV DE RÉCEPTION DE TRAVAUX · /aplomb/pv-reception-travaux/ ===================== -->
+<title>PV de réception de travaux et levée des réserves | Aplomb</title>
+<meta name="description" content="Application de PV de réception de travaux : signature sur place, suivi et levée des réserves, retenue de garantie et garantie de parfait achèvement.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/pv-reception-travaux/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PV de réception de travaux et levée des réserves, dans une seule application">
+<meta property="og:description" content="Application de PV de réception de travaux : signature sur place, suivi et levée des réserves, retenue de garantie et garantie de parfait achèvement.">
+<meta property="og:url" content="https://vivopartner.com/aplomb/pv-reception-travaux/">
+<meta property="og:image" content="https://vivopartner.com/images/artisan-btp-tablette-logiciel-aplomb.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Modules", "item": "https://vivopartner.com/aplomb/modules/" },
+      { "@type": "ListItem", "position": 3, "name": "PV de réception de travaux", "item": "https://vivopartner.com/aplomb/pv-reception-travaux/" } ] },
+    { "@type": "Service", "name": "Application de PV de réception de travaux", "serviceType": "PV de réception signé sur place, levée des réserves, retenue de garantie, garantie de parfait achèvement", "url": "https://vivopartner.com/aplomb/pv-reception-travaux/", "provider": { "@id": "https://vivopartner.com/#entreprise" }, "isRelatedTo": { "@id": "https://vivopartner.com/aplomb/#logiciel" }, "areaServed": { "@type": "Country", "name": "France" } },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Le client peut-il signer le PV de réception sur place ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, le PV de réception se signe directement sur le chantier, depuis un téléphone ou une tablette." } },
+      { "@type": "Question", "name": "Qu’est-ce que la levée des réserves ?", "acceptedAnswer": { "@type": "Answer", "text": "À la réception, le client peut signaler des défauts : ce sont les réserves. Leur levée confirme qu’ils ont été corrigés. Aplomb suit chaque réserve, avec photos, jusqu’à sa levée." } },
+      { "@type": "Question", "name": "Qu’est-ce que la retenue de garantie ?", "acceptedAnswer": { "@type": "Answer", "text": "C’est une part du prix, au maximum 5 % du montant des travaux, que le client peut retenir pour garantir la levée des réserves. Elle est libérée un an après la réception, sauf opposition motivée. Aplomb vous rappelle l’échéance." } },
+      { "@type": "Question", "name": "Qu’est-ce que la garantie de parfait achèvement ?", "acceptedAnswer": { "@type": "Answer", "text": "Pendant un an après la réception, l’entreprise doit réparer les désordres signalés par le client. Aplomb suit chaque demande jusqu’à sa résolution." } } ] }
+  ]
+}
+</script>
+
+<!-- ===================== GESTION ADMINISTRATIVE BTP · /aplomb/gestion-administrative-btp/ ===================== -->
+<title>Gestion administrative BTP : attestations et décennale | Aplomb</title>
+<meta name="description" content="Gestion administrative BTP : alertes avant l’échéance des attestations, de l’assurance décennale et du Kbis, pièces comptables classées pour votre comptable.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/gestion-administrative-btp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gestion administrative BTP : attestations, décennale et pièces comptables à jour">
+<meta property="og:description" content="Gestion administrative BTP : alertes avant l’échéance des attestations, de l’assurance décennale et du Kbis, pièces comptables classées pour votre comptable.">
+<meta property="og:url" content="https://vivopartner.com/aplomb/gestion-administrative-btp/">
+<meta property="og:image" content="https://vivopartner.com/images/logiciel-gestion-btp-bureau-chantier.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Modules", "item": "https://vivopartner.com/aplomb/modules/" },
+      { "@type": "ListItem", "position": 3, "name": "Gestion administrative BTP", "item": "https://vivopartner.com/aplomb/gestion-administrative-btp/" } ] },
+    { "@type": "Service", "name": "Gestion administrative pour entreprises du BTP", "serviceType": "Suivi des attestations, de l’assurance décennale et du Kbis, collecte des pièces pour le comptable", "url": "https://vivopartner.com/aplomb/gestion-administrative-btp/", "provider": { "@id": "https://vivopartner.com/#entreprise" }, "isRelatedTo": { "@id": "https://vivopartner.com/aplomb/#logiciel" }, "areaServed": { "@type": "Country", "name": "France" } },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Quels documents peut-on suivre ?", "acceptedAnswer": { "@type": "Answer", "text": "Les attestations, les assurances (décennale, responsabilité civile), le Kbis… et tous les documents dont vous voulez suivre l’échéance." } },
+      { "@type": "Question", "name": "Pourquoi suivre l’échéance de l’assurance décennale ?", "acceptedAnswer": { "@type": "Answer", "text": "Les informations de votre assurance décennale doivent figurer sur vos devis et factures, et vos clients peuvent vous demander l’attestation. Suivre son échéance vous évite de travailler avec une attestation expirée." } },
+      { "@type": "Question", "name": "Comment mon comptable récupère-t-il les pièces ?", "acceptedAnswer": { "@type": "Answer", "text": "Factures et justificatifs sont classés au même endroit, prêts à lui être transmis." } },
+      { "@type": "Question", "name": "Aplomb remplace-t-il mon comptable ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Aplomb vous aide à lui transmettre des pièces complètes et bien classées. Votre comptable garde son rôle." } } ] }
+  ]
+}
+</script>
+
+<!-- ===================== RÉCEPTIONNISTE IA · /receptionniste-ia/ ===================== -->
+<!-- Recherches visées : réceptionniste IA, secrétariat téléphonique artisan, standard téléphonique IA, assistant IA artisan, appels manqués artisan -->
+<title>Réceptionniste IA pour artisans du BTP et secrétariat téléphonique IA | Aplomb</title>
+<meta name="description" content="Réceptionniste IA pour artisans : l’alternative au répondeur et au secrétariat téléphonique. Elle répond aux appels, SMS, WhatsApp et réseaux sociaux, et prend rendez-vous.">
+<link rel="canonical" href="https://vivopartner.com/receptionniste-ia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Réceptionniste IA pour artisans du BTP : plus aucun appel manqué">
+<meta property="og:description" content="Vous êtes sur le toit. Elle répond à vos clients, qualifie la demande et prend rendez-vous.">
+<meta property="og:url" content="https://vivopartner.com/receptionniste-ia/">
+<meta property="og:image" content="https://vivopartner.com/images/receptionniste-ia-carreleur-chantier.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Modules", "item": "https://vivopartner.com/aplomb/modules/" },
+      { "@type": "ListItem", "position": 3, "name": "Réceptionniste IA", "item": "https://vivopartner.com/receptionniste-ia/" } ] },
+    { "@type": "Service", "name": "Réceptionniste IA pour artisans du BTP", "alternateName": "Secrétariat téléphonique IA pour le BTP", "url": "https://vivopartner.com/receptionniste-ia/",
+      "serviceType": "Réception des demandes entrantes par intelligence artificielle : téléphone, e-mail, SMS, WhatsApp, Facebook, Messenger, Instagram, LinkedIn, Telegram, formulaire du site",
+      "provider": { "@id": "https://vivopartner.com/#entreprise" }, "isRelatedTo": { "@id": "https://vivopartner.com/aplomb/#logiciel" },
+      "areaServed": [{ "@type": "AdministrativeArea", "name": "Aude" }, { "@type": "Country", "name": "France" }] },
+    { "@type": "HowTo", "name": "Comment fonctionne la réceptionniste IA", "step": [
+      { "@type": "HowToStep", "position": 1, "name": "Un client vous contacte", "text": "Par téléphone, e-mail, SMS, WhatsApp ou sur vos réseaux sociaux, pendant que vous êtes sur un chantier." },
+      { "@type": "HowToStep", "position": 2, "name": "L’IA répond et qualifie", "text": "Elle répond au nom de votre entreprise, sur le même canal, pose les bonnes questions et propose un créneau de visite." },
+      { "@type": "HowToStep", "position": 3, "name": "Tout arrive dans Aplomb", "text": "La fiche client est créée, la visite ajoutée au planning et vous recevez une notification." } ] },
+    { "@type": "FAQPage", "mainEntity": [
+      { "@type": "Question", "name": "Qu’est-ce qu’une réceptionniste IA ?", "acceptedAnswer": { "@type": "Answer", "text": "C’est une assistante basée sur l’intelligence artificielle qui répond à vos clients au nom de votre entreprise : elle comprend la demande, pose les bonnes questions et propose un rendez-vous. Avec Aplomb, chaque échange est rangé dans la fiche client." } },
+      { "@type": "Question", "name": "Quelle différence avec un secrétariat téléphonique ?", "acceptedAnswer": { "@type": "Answer", "text": "Un secrétariat téléphonique prend un message et vous le transmet. La réceptionniste IA répond aussi par e-mail, SMS, WhatsApp et sur vos réseaux sociaux, qualifie la demande, propose un créneau et crée la fiche client dans Aplomb." } },
+      { "@type": "Question", "name": "Sur quels canaux la réceptionniste IA répond-elle ?", "acceptedAnswer": { "@type": "Answer", "text": "Selon les besoins de votre entreprise : téléphone, e-mail, SMS, WhatsApp, Facebook, Messenger, Instagram, LinkedIn, Telegram et le formulaire de votre site. On peut aussi connecter d’autres outils que vous utilisez déjà." } },
+      { "@type": "Question", "name": "Mes clients savent-ils qu’ils parlent à une IA ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Elle se présente comme l’assistante virtuelle de votre entreprise. La réglementation européenne sur l’intelligence artificielle impose d’informer les personnes qu’elles échangent avec une IA." } },
+      { "@type": "Question", "name": "Que se passe-t-il après l’échange avec le client ?", "acceptedAnswer": { "@type": "Answer", "text": "La fiche client est créée dans Aplomb avec le résumé de l’échange, la visite de chiffrage est ajoutée à votre planning et vous recevez une notification sur votre téléphone." } },
+      { "@type": "Question", "name": "Combien coûte une réceptionniste IA ?", "acceptedAnswer": { "@type": "Answer", "text": "Le tarif dépend des canaux activés et du volume de demandes. Après le diagnostic gratuit, vous recevez une proposition claire et chiffrée." } } ] }
+  ]
+}
+</script>
+
+<!-- ===================== SUR-MESURE · /aplomb/sur-mesure/ ===================== -->
+<title>Développement de logiciel BTP sur mesure à Carcassonne | Vivo Partner</title>
+<meta name="description" content="Un besoin spécifique ? Vivo Partner développe à Carcassonne le module adapté à votre entreprise du BTP : échange, conception, développement, évolution.">
+<link rel="canonical" href="https://vivopartner.com/aplomb/sur-mesure/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Votre logiciel BTP sur mesure">
+<meta property="og:url" content="https://vivopartner.com/aplomb/sur-mesure/">
+<meta property="og:image" content="https://vivopartner.com/images/logiciel-btp-sur-mesure-conception.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Aplomb", "item": "https://vivopartner.com/aplomb/" },
+      { "@type": "ListItem", "position": 2, "name": "Sur-mesure", "item": "https://vivopartner.com/aplomb/sur-mesure/" } ] },
+    { "@type": "Service", "name": "Développement de logiciel BTP sur mesure", "provider": { "@id": "https://vivopartner.com/#entreprise" },
+      "areaServed": [{ "@type": "City", "name": "Carcassonne" }, { "@type": "AdministrativeArea", "name": "Occitanie" }, { "@type": "Country", "name": "France" }] },
+    { "@type": "HowTo", "name": "Mise en place d’un module sur mesure", "step": [
+      { "@type": "HowToStep", "position": 1, "name": "Échange et diagnostic", "text": "On écoute votre activité, vos outils actuels et ce qui vous fait perdre du temps." },
+      { "@type": "HowToStep", "position": 2, "name": "Conception", "text": "On définit ensemble les modules à activer et ceux à créer." },
+      { "@type": "HowToStep", "position": 3, "name": "Développement", "text": "On construit votre application et on la met en service." },
+      { "@type": "HowToStep", "position": 4, "name": "Évolution", "text": "Votre outil grandit avec votre entreprise." } ] }
+  ]
+}
+</script>
+
+<!-- ===================== À PROPOS · /a-propos/ ===================== -->
+<title>Vivo Partner, partenaire digital du BTP à Carcassonne (Aude) | À propos</title>
+<meta name="description" content="Basé à Carcassonne, Vivo Partner crée des outils numériques sur mesure pour les entreprises du BTP de l’Aude, d’Occitanie et de France, dont le logiciel Aplomb.">
+<link rel="canonical" href="https://vivopartner.com/a-propos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vivo Partner, plus qu’un partenaire">
+<meta property="og:url" content="https://vivopartner.com/a-propos/">
+<meta property="og:image" content="https://vivopartner.com/images/bureaux-vivo-partner-carcassonne.jpg">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "AboutPage", "url": "https://vivopartner.com/a-propos/", "about": { "@id": "https://vivopartner.com/#entreprise" } }
+</script>
+
+<!-- ===================== CONTACT · /contact/ ===================== -->
+<title>Diagnostic gratuit et contact Aplomb · Vivo Partner Carcassonne · 06 40 20 22 46</title>
+<meta name="description" content="Réservez votre diagnostic gratuit de 30 minutes, sur place dans l’Aude ou en visio : on fait le point sur ce qui vous fait perdre du temps. 06 40 20 22 46.">
+<link rel="canonical" href="https://vivopartner.com/contact/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagnostic gratuit · Aplomb par Vivo Partner">
+<meta property="og:url" content="https://vivopartner.com/contact/">
+<meta property="og:image" content="https://vivopartner.com/images/contact-vivo-partner-chantier-carcassonne.jpg">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "ContactPage", "url": "https://vivopartner.com/contact/", "about": { "@id": "https://vivopartner.com/#entreprise" } }
+</script>
+
+<!-- ===================== FAQ · /faq/ ===================== -->
+<title>FAQ Aplomb : logiciel de gestion BTP, réceptionniste IA, facture électronique | Vivo Partner</title>
+<meta name="description" content="Tarifs, modules, réceptionniste IA, facture électronique, mise en place : les réponses aux questions des artisans et entreprises du BTP sur Aplomb.">
+<link rel="canonical" href="https://vivopartner.com/faq/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vos questions sur Aplomb, nos réponses">
+<meta property="og:url" content="https://vivopartner.com/faq/">
+<meta property="og:image" content="https://vivopartner.com/images/logiciel-gestion-btp-chantier-carcassonne.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Qu’est-ce qu’Aplomb ?", "acceptedAnswer": { "@type": "Answer", "text": "Aplomb est un logiciel de gestion sur mesure pour les artisans et entreprises du BTP, conçu et développé à Carcassonne (Aude) par Vivo Partner. Demandes clients, devis, facturation, suivi de chantier, SAV et administratif sont réunis dans une seule application." } },
+    { "@type": "Question", "name": "Combien coûte Aplomb ?", "acceptedAnswer": { "@type": "Answer", "text": "Le tarif dépend de votre projet : les modules activés, la taille de votre équipe et vos besoins sur mesure. Après le diagnostic gratuit, vous recevez une proposition claire et chiffrée, sans surprise." } },
+    { "@type": "Question", "name": "Comment se passe le diagnostic gratuit ?", "acceptedAnswer": { "@type": "Answer", "text": "C’est un échange de 30 minutes, sur place dans l’Aude ou en visio. On fait le point sur la façon dont vous recevez vos demandes, faites vos devis, suivez vos chantiers et vos factures. Vous repartez avec vos priorités. Si Aplomb peut vous aider, on vous fait ensuite une démonstration avec vos propres exemples, puis une proposition chiffrée. C’est gratuit et sans engagement." } },
+    { "@type": "Question", "name": "Peut-on activer seulement certains modules ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Vous activez les modules dont vous avez besoin parmi les 7 familles (appels et demandes, devis, facturation, suivi de chantier, réputation, réception et SAV, administratif), et on adapte le reste à votre façon de travailler." } },
+    { "@type": "Question", "name": "Est-ce que ça marche sur le chantier ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Aplomb fonctionne sur ordinateur, tablette et téléphone. Ce que vous faites sur place est aussitôt visible au bureau." } },
+    { "@type": "Question", "name": "Peut-on récupérer mes clients, devis et prix actuels ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Pendant la mise en route, on reprend vos fichiers clients, vos devis et vos prix pour que vous ne repartiez pas de zéro." } },
+    { "@type": "Question", "name": "Sur quels canaux la réceptionniste IA répond-elle ?", "acceptedAnswer": { "@type": "Answer", "text": "Selon les besoins de votre entreprise : téléphone, e-mail, SMS, WhatsApp, Facebook, Messenger, Instagram, LinkedIn, Telegram et le formulaire de votre site. On peut aussi connecter d’autres outils que vous utilisez déjà." } },
+    { "@type": "Question", "name": "Répond-elle au nom de mon entreprise ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Elle se présente au nom de votre entreprise, sur le même canal que votre client, comprend sa demande et pose les bonnes questions : type de travaux, adresse, délai." } },
+    { "@type": "Question", "name": "Que se passe-t-il après l’échange avec le client ?", "acceptedAnswer": { "@type": "Answer", "text": "La fiche client est créée dans Aplomb avec le résumé de l’échange, la visite de chiffrage est ajoutée à votre planning et vous recevez une notification sur votre téléphone." } },
+    { "@type": "Question", "name": "Aplomb est-il prêt pour la facture électronique ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Le module Facturation produit des factures électroniques conformes, y compris les acomptes, situations et soldes. Elles transitent par une plateforme agréée par l’administration fiscale." } },
+    { "@type": "Question", "name": "Quand la facture électronique devient-elle obligatoire ?", "acceptedAnswer": { "@type": "Answer", "text": "Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques. L’émission devient obligatoire pour les TPE et PME au 1er septembre 2027." } },
+    { "@type": "Question", "name": "Mon comptable pourra-t-il travailler avec Aplomb ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Le module Administratif collecte et classe les pièces pour votre comptable : il retrouve tout au même endroit." } },
+    { "@type": "Question", "name": "Sur mesure, ça veut dire long et cher ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. On part des modules existants d’Aplomb et on les adapte à votre façon de travailler. Votre application est prête en quelques semaines." } },
+    { "@type": "Question", "name": "Comment se passe la mise en place ?", "acceptedAnswer": { "@type": "Answer", "text": "En quatre étapes : un échange pour comprendre vos besoins, la conception de votre application, son développement, puis son évolution au fil de votre activité. On vous accompagne à chaque étape." } },
+    { "@type": "Question", "name": "Et si le module dont j’ai besoin n’existe pas ?", "acceptedAnswer": { "@type": "Answer", "text": "Décrivez-nous votre besoin depuis la page Sur-mesure : on développe le module et on l’ajoute à votre application." } },
+    { "@type": "Question", "name": "Qui développe Aplomb ?", "acceptedAnswer": { "@type": "Answer", "text": "Vivo Partner, partenaire digital des entreprises du BTP basé à Carcassonne, dans l’Aude." } },
+    { "@type": "Question", "name": "Intervenez-vous en dehors de Carcassonne ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Nous accompagnons les entreprises du BTP dans toute l’Aude (Narbonne, Castelnaudary, Limoux, Lézignan-Corbières) et en Occitanie, sur place ou en visio. Partout ailleurs en France et dans les pays francophones, tout se fait à distance." } },
+    { "@type": "Question", "name": "Comment vous contacter ?", "acceptedAnswer": { "@type": "Answer", "text": "Par téléphone au 06 40 20 22 46, par e-mail à benjamin@vivopartner.com, ou depuis le formulaire de la page Contact." } }
+  ]
+}
+</script>
+
+<!-- ===================== MENTIONS LÉGALES · /mentions-legales/ ===================== -->
+<title>Mentions légales | Aplomb · Vivo Partner</title>
+<meta name="description" content="Mentions légales du site Aplomb, édité par Vivo Partner (Benjamin Vivo), Carcassonne, SIRET 101 538 791 00019.">
+<link rel="canonical" href="https://vivopartner.com/mentions-legales/">
+<meta name="robots" content="index, follow">
+
+<!-- ===================== CONFIDENTIALITÉ · /confidentialite/ ===================== -->
+<title>Politique de confidentialité | Aplomb · Vivo Partner</title>
+<meta name="description" content="Comment Vivo Partner collecte, utilise et protège vos données personnelles, et comment exercer vos droits (RGPD).">
+<link rel="canonical" href="https://vivopartner.com/confidentialite/">
+<meta name="robots" content="index, follow">

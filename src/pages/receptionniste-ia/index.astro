@@ -1,0 +1,425 @@
+---
+// Fichier généré par tools/convert.mjs depuis la maquette : ne pas modifier à la main.
+import Header from "../../components/Header.astro";
+import Scene from "../../components/gen/Scene.astro";
+import CtaBanner from "../../components/gen/CtaBanner.astro";
+import Footer from "../../components/gen/Footer.astro";
+import Base from "../../layouts/Base.astro";
+const __props = { ...{}, ...Astro.props };
+class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState() {} }
+class Component extends DCLogic {
+  // Trait orange qui relie les étapes 1 → 2 → 3 et apparition au défilement :
+  // chiffre + texte, puis message, puis le trait descend jusqu'à l'étape suivante.
+  componentDidMount() {
+    var self = this;
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var find = function (id) {
+      var el = document.getElementById(id);
+      if (el) return el;
+      var roots = [document];
+      while (roots.length) {
+        var all = roots.pop().querySelectorAll("*");
+        for (var i = 0; i < all.length; i++) {
+          var sr = all[i].shadowRoot;
+          if (!sr) continue;
+          var f = sr.querySelector("#" + id);
+          if (f) return f;
+          roots.push(sr);
+        }
+      }
+      return null;
+    };
+    var tries = 0;
+    var setup = function () {
+      var wrap = find("rc-wrap");
+      if (!wrap) { if (tries++ < 40) self.t0 = setTimeout(setup, 150); return; }
+      var nums = wrap.querySelectorAll(".rc-num");
+      var txs = wrap.querySelectorAll(".rc-tx");
+      var viss = wrap.querySelectorAll(".rc-vis");
+      var paths = wrap.querySelectorAll(".rc-line path");
+      if (nums.length < 2 || !paths.length) return;
+      var geo = null;
+      var measure = function () {
+        var w = wrap.getBoundingClientRect();
+        if (!w.width || !wrap.offsetWidth) return;
+        // zoom du canevas : on repasse des pixels écran aux pixels de la page
+        var k = w.width / wrap.offsetWidth;
+        var pts = [];
+        for (var i = 0; i < nums.length; i++) {
+          var r = nums[i].getBoundingClientRect();
+          pts.push({ x: (r.left + r.width / 2 - w.left) / k, y: (r.top + r.height / 2 - w.top) / k });
+        }
+        var d = "M" + pts[0].x + " " + pts[0].y;
+        for (var j = 1; j < pts.length; j++) {
+          var a = pts[j - 1], b = pts[j], m = (b.y - a.y) / 2;
+          d += " C" + a.x + " " + (a.y + m) + " " + b.x + " " + (b.y - m) + " " + b.x + " " + b.y;
+        }
+        for (var k = 0; k < paths.length; k++) paths[k].setAttribute("d", d);
+        var len = paths[0].getTotalLength();
+        var ys = [];
+        for (var s = 0; s <= 160; s++) ys.push(paths[0].getPointAtLength(len * s / 160).y);
+        for (var q = 0; q < paths.length; q++) { paths[q].style.strokeDasharray = len; }
+        geo = { pts: pts, len: len, ys: ys, k: k };
+      };
+      var update = function () {
+        if (!geo) measure();
+        if (!geo) return;
+        var vh = window.innerHeight;
+        // page affichée en entier (aperçu, grand écran) : tout est visible d'emblée
+        var still = reduce || document.documentElement.scrollHeight <= vh + 4 || wrap.getBoundingClientRect().bottom <= vh;
+        var tip = still ? 1e9 : vh * 0.62 - wrap.getBoundingClientRect().top;
+        for (var i = 0; i < geo.pts.length; i++) {
+          // apparition une seule fois, d'après la position réelle de chaque bloc
+          if (txs[i] && (still || txs[i].getBoundingClientRect().top < vh * 0.82)) txs[i].classList.add("is-in");
+          if (viss[i] && txs[i] && txs[i].classList.contains("is-in") && (still || viss[i].getBoundingClientRect().top < vh * 0.88)) viss[i].classList.add("is-in");
+        }
+        var lineY = (tip - 140) / geo.k, frac = 0;
+        if (lineY >= geo.ys[geo.ys.length - 1]) frac = 1;
+        else if (lineY > geo.ys[0]) { for (var s = 0; s < geo.ys.length; s++) { if (geo.ys[s] >= lineY) { frac = s / (geo.ys.length - 1); break; } } }
+        for (var k = 0; k < paths.length; k++) paths[k].style.strokeDashoffset = geo.len * (1 - frac);
+      };
+      if (!reduce) wrap.classList.add("rc-anim");
+      update();
+      self.onScroll = function () {
+        if (self.raf) return;
+        self.raf = requestAnimationFrame(function () { self.raf = 0; update(); });
+      };
+      window.addEventListener("scroll", self.onScroll, { passive: true, capture: true });
+      self.onResize = function () { geo = null; self.onScroll(); };
+      window.addEventListener("resize", self.onResize);
+      // re-mesure régulière : polices chargées, contenu modifié, nouveau rendu du composant
+      self.tick = setInterval(function () {
+        if (!reduce && !wrap.classList.contains("rc-anim")) wrap.classList.add("rc-anim");
+        geo = null;
+        update();
+      }, 500);
+    };
+    setup();
+  }
+  componentWillUnmount() {
+    clearTimeout(this.t0);
+    clearInterval(this.tick);
+    if (this.onScroll) {
+      window.removeEventListener("scroll", this.onScroll, { capture: true });
+      window.removeEventListener("resize", this.onResize);
+    }
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state || {};
+    var calls = s.calls ?? 3, rate = s.rate ?? 15, avg = s.avg ?? 3000;
+    var jobsYear = calls * 52 * rate / 100;
+    var nf = function (n) { return Math.round(n).toLocaleString("fr-FR"); };
+    return {
+      calls: calls,
+      rate: rate,
+      avg: avg,
+      rateLabel: rate + " %",
+      avgLabel: nf(avg) + " €",
+      lostLabel: nf(jobsYear * avg) + " €",
+      jobsLabel: nf(jobsYear),
+      setCalls: function (e) { self.setState({ calls: Number(e.target.value) }); },
+      setRate: function (e) { self.setState({ rate: Number(e.target.value) }); },
+      setAvg: function (e) { self.setState({ avg: Number(e.target.value) }); }
+    };
+  }
+}
+const v = new Component(__props).renderVals() || {};
+---
+<Base route="/receptionniste-ia/" page="Receptionniste">
+<div class="site" style="font-family: 'Inter', system-ui, sans-serif; color: #101828">
+
+<Header active="recep" />
+
+<!-- HERO -->
+<section id="contenu" class="hero">
+  <div class="hero-bg"><Scene fade={true} variant="recep" /></div>
+  <div class="hero-in wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 5vw, 72px); padding-block: clamp(44px, 6vw, 80px)">
+    <div style="flex: 1 1 440px; min-width: 0">
+      <nav class="crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">›</span><a href="/aplomb/modules/">Modules</a><span aria-hidden="true">›</span><span aria-current="page">Réceptionniste IA</span></nav>
+      <p class="eyebrow">Secrétariat téléphonique IA pour le BTP</p>
+      <h1 class="disp h1">Réceptionniste IA pour artisans du BTP : plus aucun appel manqué</h1>
+      <p class="lead" style="margin-top: 18px; color: #101828; font-size: clamp(18px, 1.6vw, 21px)">L’alternative au répondeur et au secrétariat téléphonique : votre réceptionniste IA répond à vos appels, e-mails, SMS, WhatsApp et réseaux sociaux, qualifie chaque demande, prend rendez-vous et range tout dans votre fiche client. Pour les artisans et entreprises du bâtiment de Carcassonne, de l’Aude et de toute la France.</p>
+      <ul style="list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 14px; font-size: 18px">
+        <li style="display: flex; gap: 12px; align-items: center"><span class="ic-or" style="width: 34px; height: 34px; border-radius: 9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Répond même quand vous êtes sur le chantier</span></li>
+        <li style="display: flex; gap: 12px; align-items: center"><span class="ic-or" style="width: 34px; height: 34px; border-radius: 9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-weight: 400">Qualification des demandes</span></li>
+        <li style="display: flex; gap: 12px; align-items: center"><span class="ic-or" style="width: 34px; height: 34px; border-radius: 9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Prise de rendez-vous et fiche client créée automatiquement</span></li>
+        <li style="display: flex; gap: 12px; align-items: center"><span class="ic-or" style="width: 34px; height: 34px; border-radius: 9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 17px; height: 17px"><path d="M20 6 9 17l-5-5"></path></svg></span>Configurée selon les besoins de votre entreprise</li>
+      </ul>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px">
+        <a href="#contact" class="btn btn-or">Réserver mon diagnostic gratuit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href="#fonctionnement" class="btn btn-out">Comment ça marche</a>
+      </div>
+      <p class="fp-note">Un module d’<a href="/">Aplomb</a>, le logiciel de gestion sur mesure pour les artisans et entreprises du BTP, conçu à Carcassonne.</p>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- LE CONSTAT -->
+<section class="sec fp-white">
+  <div class="wrap fp-split">
+    <div>
+      <p class="eyebrow">Le constat</p>
+      <h2 class="disp h2">Sur le chantier, impossible de décrocher</h2>
+      <p class="fp-p">Un artisan passe ses journées sur les chantiers, pas derrière un bureau. Chaque appel manqué peut être un chantier qui part chez un concurrent.</p>
+    </div>
+    <ul class="fp-prob">
+      <li><span class="fp-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Vous êtes sur un toit ou au volant quand le téléphone sonne.</span></li>
+      <li><span class="fp-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Le client tombe sur le répondeur et appelle l’entreprise suivante.</span></li>
+      <li><span class="fp-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Les messages arrivent partout : SMS, WhatsApp, Facebook, e-mail.</span></li>
+      <li><span class="fp-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Le soir, il faut rappeler, trier et tout noter à la main.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CANAUX -->
+<section class="sec" style="padding-bottom: 0">
+  <div class="wrap">
+    <div class="ch-orbit">
+      <div class="ch-center">
+        <p class="eyebrow">Tous vos canaux</p>
+        <h2 class="disp h2">Toutes vos demandes entrantes, au même endroit</h2>
+        <p class="lead">Vos clients vous contactent par téléphone, par e-mail, sur WhatsApp ou sur vos réseaux sociaux. La réceptionniste IA répond sur les canaux que vous choisissez, selon les besoins de votre entreprise, et range chaque demande dans la bonne fiche client.</p>
+      </div>
+      <ul class="ch-apps" aria-label="Canaux pris en charge">
+        <li class="ch-app glass float" style="--l: 3%; --t: 1%; animation-delay: -1s" title="Elle décroche quand vous ne pouvez pas et qualifie la demande.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="11" fill="#34C759"></rect><path fill="#fff" d="M33.6 29.4v3.3a2.2 2.2 0 0 1-2.4 2.2 21.8 21.8 0 0 1-9.5-3.4 21.5 21.5 0 0 1-6.6-6.6 21.8 21.8 0 0 1-3.4-9.6 2.2 2.2 0 0 1 2.2-2.4h3.3a2.2 2.2 0 0 1 2.2 1.9c.1 1 .4 2 .8 3a2.2 2.2 0 0 1-.5 2.3l-1.4 1.4a17.6 17.6 0 0 0 6.6 6.6l1.4-1.4a2.2 2.2 0 0 1 2.3-.5c1 .4 2 .6 3 .8a2.2 2.2 0 0 1 1.9 2.2z"></path></svg>Téléphone
+        </li>
+        <li class="ch-app glass float" style="--l: 11%; --t: 21%; animation-delay: -3.2s" title="Elle lit les e-mails entrants, répond aux demandes simples et transmet les pièces jointes.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#fff" stroke="#E3E8F0"></rect><g transform="translate(7 9) scale(.71)"><path fill="#4285F4" d="M6 40h7V23L3 15.5V37a3 3 0 0 0 3 3z"></path><path fill="#34A853" d="M35 40h7a3 3 0 0 0 3-3V15.5L35 23z"></path><path fill="#FBBC04" d="M35 10v13l10-7.5V12c0-3.7-4.2-5.8-7.2-3.6z"></path><path fill="#EA4335" d="M13 23V10l11 8.3L35 10v13l-11 8.3z"></path><path fill="#C5221F" d="M3 12v3.5L13 23V10l-2.8-2.1C7.2 5.7 3 7.8 3 12z"></path></g></svg>E-mail
+        </li>
+        <li class="ch-app glass float" style="--l: 0%; --t: 41%; animation-delay: -5s" title="Elle répond aux SMS de vos clients, même le soir et le week-end.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="11" fill="#34C759"></rect><path fill="#fff" d="M24 12c-7.7 0-14 5-14 11.2 0 3.5 2 6.6 5.2 8.7l-1.2 4.6 5.2-2.8c1.5.4 3.1.7 4.8.7 7.7 0 14-5 14-11.2S31.7 12 24 12z"></path></svg>SMS
+        </li>
+        <li class="ch-app glass float" style="--l: 9%; --t: 61%; animation-delay: -2.4s" title="Chaque demande envoyée depuis votre site est qualifiée et suivie.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="11" fill="#0B2F6B"></rect><rect x="12" y="14" width="24" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2.6"></rect><path d="M12 20h24" stroke="#fff" stroke-width="2.6"></path><path d="M17 26h9M17 30h6" stroke="#F58220" stroke-width="2.6" stroke-linecap="round"></path></svg>Formulaire du site
+        </li>
+        <li class="ch-app glass float" style="--r: 4%; --t: 1%; animation-delay: -4.1s" title="Elle échange avec vos clients sur WhatsApp et récupère les photos du chantier.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#25D366" d="M24 4a20 20 0 0 0-17.3 30L4 44l10.3-2.7A20 20 0 1 0 24 4z"></path><path fill="#fff" d="M34.6 29.2c-.6-.3-3.4-1.7-3.9-1.9-.5-.2-.9-.3-1.3.3-.4.6-1.5 1.9-1.8 2.2-.3.4-.7.4-1.2.1-.6-.3-2.4-.9-4.6-2.8-1.7-1.5-2.8-3.4-3.2-3.9-.3-.6 0-.9.3-1.2l.9-1c.3-.3.4-.6.6-1 .2-.4.1-.7 0-1-.1-.3-1.3-3.1-1.8-4.3-.5-1.1-.9-1-1.3-1h-1.1c-.4 0-1 .1-1.5.7-.5.6-2 1.9-2 4.7s2 5.4 2.3 5.8c.3.4 4 6.1 9.6 8.5 1.3.6 2.4.9 3.2 1.2 1.4.4 2.6.4 3.6.2 1.1-.2 3.4-1.4 3.8-2.7.5-1.3.5-2.5.3-2.7-.1-.3-.5-.4-1.1-.7z"></path></svg>WhatsApp
+        </li>
+        <li class="ch-app glass float" style="--r: 11%; --t: 21%; animation-delay: -0.6s" title="Elle répond aux messages et commentaires reçus sur la page Facebook de votre entreprise.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="rcp-msg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0099FF"></stop><stop offset=".6" stop-color="#A033FF"></stop><stop offset="1" stop-color="#FF5280"></stop></linearGradient></defs><path fill="url(#rcp-msg)" d="M24 4C12.7 4 4 12.3 4 23.4c0 5.8 2.4 10.8 6.3 14.3.3.3.5.7.5 1.2l.1 3.6c0 1.1 1.2 1.9 2.2 1.4l4-1.8c.3-.2.7-.2 1.1-.1 1.8.5 3.8.8 5.8.8 11.3 0 20-8.3 20-19.4S35.3 4 24 4z"></path><path fill="#fff" d="m12 29.1 5.9-9.3c.9-1.5 2.9-1.8 4.3-.8l4.7 3.5c.4.3 1 .3 1.4 0l6.3-4.8c.8-.6 1.9.4 1.4 1.2l-5.9 9.3c-.9 1.5-2.9 1.8-4.3.8l-4.7-3.5c-.4-.3-1-.3-1.4 0l-6.3 4.8c-.8.6-1.9-.4-1.4-1.2z"></path></svg>Messenger
+        </li>
+        <li class="ch-app glass float" style="--r: 8%; --t: 61%; animation-delay: -6.2s" title="Elle répond aux messages privés et commentaires de votre compte Instagram.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="rcp-ig2" cx="0.3" cy="1.07" r="1.3"><stop offset="0" stop-color="#FFDD55"></stop><stop offset=".12" stop-color="#FFDD55"></stop><stop offset=".5" stop-color="#FF543E"></stop><stop offset="1" stop-color="#C837AB"></stop></radialGradient></defs><rect x="4" y="4" width="40" height="40" rx="11" fill="url(#rcp-ig2)"></rect><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"></rect><circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" stroke-width="3"></circle><circle cx="31.5" cy="16.5" r="1.8" fill="#fff"></circle></svg>Instagram
+        </li>
+        <li class="ch-app glass float" style="--r: 0%; --t: 41%; animation-delay: -2.8s" title="Elle répond aux commentaires et aux messages laissés sur votre page Facebook.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#1877F2"></circle><path fill="#fff" d="M26.5 44V30.6h4.4l.7-5.2h-5.1v-3.3c0-1.5.4-2.5 2.6-2.5h2.7v-4.6c-.5-.1-2.1-.2-4-.2-4 0-6.7 2.4-6.7 6.9v3.8h-4.5v5.2h4.5V44z"></path></svg>Facebook
+        </li>
+        <li class="ch-app glass float" style="--r: 3%; --t: 81%; animation-delay: -5.4s" title="Elle répond aux messages reçus sur votre profil ou la page LinkedIn de votre entreprise.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="8" fill="#0A66C2"></rect><path fill="#fff" d="M13.5 19.5h4.6v15h-4.6zM15.8 12.3a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4zM21 19.5h4.4v2.1h.1c.6-1.2 2.1-2.4 4.4-2.4 4.7 0 5.6 3.1 5.6 7.1v8.2h-4.6v-7.3c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.8v7.5H21z"></path></svg>LinkedIn
+        </li>
+        <li class="ch-app glass float" style="--l: 2%; --t: 81%; animation-delay: -1.9s" title="Elle répond aux messages Telegram de vos clients.">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#29A9EB"></circle><path fill="#fff" d="M12.6 23.3l20-7.7c.9-.3 1.8.2 1.5 1.7l-3.4 16c-.2 1.1-.9 1.4-1.9.9l-5.2-3.9-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.8c.4-.4-.1-.6-.7-.2l-12.1 7.6-5.2-1.6c-1.1-.4-1.2-1.1.3-1.5z"></path></svg><span>Telegram</span>
+        </li>
+      </ul>
+    </div>
+    <div class="ch-more">
+      <span class="ch-more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+      <div class="ch-more-tx">
+        <h3>Et vos autres canaux</h3>
+        <p>Selon les besoins de votre entreprise, on connecte aussi les outils que vous utilisez déjà.</p>
+      </div>
+      <a href="/contact/" class="btn btn-or btn-sm">Parler de vos outils
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE + EXEMPLE -->
+<section id="fonctionnement" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Comment ça marche ?</p>
+    
+    <figure class="photo-band" style="margin-top: 8px">
+      <img src="/images/receptionniste-ia-couvreur-carcassonne.jpg" alt="Couvreur au travail sur un toit en tuiles, avec la Cité de Carcassonne au loin" width="1792" height="768" loading="lazy">
+      <figcaption>
+        <span class="photo-band-k">Carcassonne · Aude</span>
+        <h2 class="photo-band-t">Vous êtes sur le toit. Elle répond à vos clients.</h2>
+        <span class="photo-band-s">Votre téléphone reste dans la poche : chaque demande est traitée et rangée dans Aplomb.</span>
+      </figcaption>
+    </figure>
+    <div id="rc-wrap" class="rc-wrap">
+    <svg class="rc-line" aria-hidden="true"><path class="rc-line-shadow" d=""></path><path class="rc-line-path" d=""></path></svg>
+    <ol class="rc-steps">
+      <li class="rc-step">
+        <div class="rc-tx">
+          <span class="rc-num">1</span>
+          <h3 class="disp">Un client vous contacte</h3>
+          <p>Par téléphone, e-mail, SMS, WhatsApp ou sur vos réseaux sociaux, pendant que vous êtes sur un toit, au volant ou chez un autre client.</p>
+        </div>
+        <div class="rc-vis">
+          <p class="rc-chan"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#25D366" d="M24 4a20 20 0 0 0-17.3 30L4 44l10.3-2.7A20 20 0 1 0 24 4z"></path><path fill="#fff" d="M34.6 29.2c-.6-.3-3.4-1.7-3.9-1.9-.5-.2-.9-.3-1.3.3-.4.6-1.5 1.9-1.8 2.2-.3.4-.7.4-1.2.1-.6-.3-2.4-.9-4.6-2.8-1.7-1.5-2.8-3.4-3.2-3.9-.3-.6 0-.9.3-1.2l.9-1c.3-.3.4-.6.6-1 .2-.4.1-.7 0-1-.1-.3-1.3-3.1-1.8-4.3-.5-1.1-.9-1-1.3-1h-1.1c-.4 0-1 .1-1.5.7-.5.6-2 1.9-2 4.7s2 5.4 2.3 5.8c.3.4 4 6.1 9.6 8.5 1.3.6 2.4.9 3.2 1.2 1.4.4 2.6.4 3.6.2 1.1-.2 3.4-1.4 3.8-2.7.5-1.3.5-2.5.3-2.7-.1-.3-.5-.4-1.1-.7z"></path></svg>Nouveau message WhatsApp · 18 h 42</p>
+          <div class="bub bub-cl"><strong>Mme Laurent</strong>Bonjour, je voudrais refaire ma salle de bain et remplacer la baignoire par une douche. Vous pouvez passer voir ?</div>
+        </div>
+      </li>
+      <li class="rc-step">
+        <div class="rc-tx">
+          <span class="rc-num">2</span>
+          <h3 class="disp">L’IA répond et qualifie</h3>
+          <p>Elle répond au nom de votre entreprise, sur le même canal, comprend le besoin et pose les bonnes questions : type de travaux, adresse, délai. Puis elle propose un créneau de visite.</p>
+        </div>
+        <div class="rc-vis rc-chat">
+          <div class="bub bub-ia"><strong>Réceptionniste IA · Dupont Rénovation</strong>Bonjour Madame Laurent, je suis l’assistante virtuelle de Dupont Rénovation. Julien est sur un chantier, je prends votre demande. À quelle adresse se trouvent les travaux ?</div>
+          <div class="bub bub-cl"><strong>Mme Laurent</strong>À Carcassonne, rue Trivalle.</div>
+          <div class="bub bub-ia"><strong>Réceptionniste IA</strong>Je vous propose une visite de chiffrage jeudi à 10 h ou vendredi à 14 h. Qu’est-ce qui vous arrange ?</div>
+          <div class="bub bub-cl"><strong>Mme Laurent</strong>Jeudi 10 h, parfait.</div>
+          <div class="bub bub-ia"><strong>Réceptionniste IA</strong>C’est noté : Julien passe jeudi à 10 h. Bonne soirée !</div>
+        </div>
+      </li>
+      <li class="rc-step">
+        <div class="rc-tx">
+          <span class="rc-num rc-num-or">3</span>
+          <h3 class="disp">Tout arrive dans Aplomb</h3>
+          <p>La fiche client est créée avec le résumé de l’échange et la visite est ajoutée à votre planning. Vous recevez une notification sur votre téléphone, quel que soit le canal d’origine.</p>
+        </div>
+        <div class="rc-vis rc-fiche">
+          <div class="rc-fiche-top">
+            <span class="rc-ap" aria-hidden="true"><svg viewBox="-4 -4 230 158"><path d="M0 150 88 0h46l88 150h-48L111 42 48 150z" fill="#fff"></path><path d="M64 150 93 100h45l-29 50z" fill="#F58220"></path></svg></span>
+            <p class="eyebrow" style="margin: 0; color: #0B2F6B">Fiche créée dans Aplomb</p>
+            <span class="tag" style="background: #D8F0E1; color: #11532D; margin-left: auto">Automatique</span>
+          </div>
+          <p class="rc-fiche-t">Rénovation salle de bain</p>
+          <dl>
+            <dt>Client</dt><dd>Mme Laurent</dd>
+            <dt>Canal</dt><dd>WhatsApp</dd>
+            <dt>Besoin</dt><dd>Baignoire remplacée par une douche</dd>
+            <dt>Adresse</dt><dd>Rue Trivalle, Carcassonne</dd>
+            <dt>Visite</dt><dd>Jeudi, 10 h · ajoutée au planning</dd>
+          </dl>
+          <p class="rc-notif"><svg viewBox="0 0 24 24" fill="none" stroke="#0B2F6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>Notification envoyée à Julien : « Nouvelle visite jeudi 10 h, Mme Laurent ».</p>
+        </div>
+      </li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIF -->
+<section class="sec fp-white">
+  <div class="wrap">
+    <p class="eyebrow">Comparatif</p>
+    <h2 class="disp h2" style="max-width: 26ch">Répondeur, secrétariat téléphonique ou réceptionniste IA ?</h2>
+    <div class="fp-cmp fp-cmp3">
+      <div class="fp-cmp-col fp-cmp-sans">
+        <h3>Répondeur</h3>
+        <ul>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Le client laisse un message, ou raccroche</span></li>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Le téléphone seulement</span></li>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Tout est à rappeler et à noter le soir</span></li>
+        </ul>
+      </div>
+      <div class="fp-cmp-col fp-cmp-sans">
+        <h3>Secrétariat téléphonique</h3>
+        <ul>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Prend un message et vous le transmet</span></li>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Surtout le téléphone</span></li>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span>Le rendez-vous et la fiche client restent à faire</span></li>
+        </ul>
+      </div>
+      <div class="fp-cmp-col fp-cmp-avec">
+        <h3>Réceptionniste IA</h3>
+        <ul>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Répond, qualifie la demande et propose un créneau</span></li>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Téléphone, e-mail, SMS, WhatsApp et réseaux sociaux</span></li>
+          <li><span class="fp-cmp-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Fiche client et visite créées dans Aplomb</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATEUR -->
+<section class="sec" style="background: #E3E9F5">
+  <div class="wrap">
+    <p class="eyebrow" style="color: #0B2F6B">Le vrai coût d’une demande sans réponse</p>
+    <h2 class="disp h2" style="max-width: 24ch">Combien vous coûtent les appels et messages sans réponse ?</h2>
+    <p class="lead">Le client qui tombe sur votre répondeur, ou qui attend une réponse à son message, contacte souvent l’entreprise suivante. Faites le calcul avec vos propres chiffres.</p>
+    <div class="card calc">
+      <div class="calc-in">
+        <div class="rng">
+          <label class="rng-top" for="r-calls"><span>Appels et messages sans réponse par semaine</span><output for="r-calls">{v.calls}</output></label>
+          <input id="r-calls" type="range" min="1" max="30" step="1" value={v.calls}>
+        </div>
+        <div class="rng">
+          <label class="rng-top" for="r-rate"><span>Part de ces demandes qui deviendraient un chantier</span><output for="r-rate">{v.rateLabel}</output></label>
+          <input id="r-rate" type="range" min="5" max="60" step="5" value={v.rate}>
+        </div>
+        <div class="rng">
+          <label class="rng-top" for="r-avg"><span>Montant moyen d’un chantier</span><output for="r-avg">{v.avgLabel}</output></label>
+          <input id="r-avg" type="range" min="500" max="20000" step="500" value={v.avg}>
+        </div>
+        <p style="font-size: 14.5px; color: #5B6578">Estimation indicative sur 52 semaines, calculée uniquement à partir des chiffres que vous indiquez.</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p style="font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #C3CDE0">Chiffre d’affaires qui vous échappe chaque année</p>
+        <p class="big-num">{v.lostLabel}</p>
+        <p style="font-size: 17px; color: #D3DBEA">soit environ {v.jobsLabel} chantiers partis ailleurs.</p>
+        <a href="/contact/" class="btn btn-or" style="margin-top: 16px; align-self: flex-start">Ne plus rater de demande</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POUR QUELS MÉTIERS -->
+<section class="sec fp-white">
+  <div class="wrap fp-split">
+    <div>
+      <p class="eyebrow">Pour quels métiers</p>
+      <h2 class="disp h2">Une réceptionniste IA pour tous les métiers du BTP</h2>
+      <p class="fp-p">Elle apprend vos prestations, votre zone d’intervention et vos questions habituelles, pour répondre comme le ferait quelqu’un de votre entreprise.</p>
+    </div>
+    <ul class="fp-met">
+      <li>Maçonnerie</li><li>Plomberie</li><li>Chauffage et climatisation</li><li>Électricité</li><li>Couverture et zinguerie</li><li>Charpente</li><li>Menuiserie</li><li>Peinture</li><li>Plâtrerie et isolation</li><li>Carrelage</li><li>Paysagisme</li><li>Rénovation tous corps d’état</li>
+    </ul>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="sec">
+  <div class="wrap fp-faq">
+    <div>
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2 class="disp h2">Questions fréquentes sur la réceptionniste IA</h2>
+      <a href="/faq/" class="btn btn-out btn-sm" style="margin-top: 8px">Voir toute la FAQ</a>
+    </div>
+    <div class="faq">
+      <details><summary>Qu’est-ce qu’une réceptionniste IA ?</summary><p>C’est une assistante basée sur l’intelligence artificielle qui répond à vos clients au nom de votre entreprise : elle comprend la demande, pose les bonnes questions et propose un rendez-vous. Avec Aplomb, chaque échange est rangé dans la fiche client.</p></details>
+      <details><summary>Quelle différence avec un secrétariat téléphonique ?</summary><p>Un secrétariat téléphonique prend un message et vous le transmet. La réceptionniste IA répond aussi par e-mail, SMS, WhatsApp et sur vos réseaux sociaux, qualifie la demande, propose un créneau et crée la fiche client dans Aplomb.</p></details>
+      <details><summary>Sur quels canaux la réceptionniste IA répond-elle ?</summary><p>Selon les besoins de votre entreprise : téléphone, e-mail, SMS, WhatsApp, Facebook, Messenger, Instagram, LinkedIn, Telegram et le formulaire de votre site. On peut aussi connecter d’autres outils que vous utilisez déjà.</p></details>
+      <details><summary>Mes clients savent-ils qu’ils parlent à une IA ?</summary><p>Oui. Elle se présente comme l’assistante virtuelle de votre entreprise. La réglementation européenne sur l’intelligence artificielle impose d’informer les personnes qu’elles échangent avec une IA.</p></details>
+      <details><summary>Que se passe-t-il après l’échange avec le client ?</summary><p>La fiche client est créée dans Aplomb avec le résumé de l’échange, la visite de chiffrage est ajoutée à votre planning et vous recevez une notification sur votre téléphone.</p></details>
+      <details><summary>Combien coûte une réceptionniste IA ?</summary><p>Le tarif dépend des canaux activés et du volume de demandes. Après le diagnostic gratuit, vous recevez une proposition claire et chiffrée.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- LA SUITE APLOMB -->
+<section style="padding-bottom: clamp(40px, 6vw, 80px)">
+  <div class="wrap">
+    <p class="eyebrow">La suite Aplomb</p>
+    <h2 class="disp fp-h3">Bien plus qu’une réceptionniste IA</h2>
+    <p class="fp-p" style="margin-bottom: 20px">Aplomb réunit toute la gestion de votre entreprise dans une seule application. Activez seulement ce dont vous avez besoin.</p>
+    <div class="fp-others">
+      <a href="/aplomb/logiciel-devis-btp/" class="fp-other"><span class="fp-other-n">02</span>Logiciel de devis BTP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/aplomb/logiciel-facturation-btp/" class="fp-other"><span class="fp-other-n">03</span>Logiciel de facturation BTP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/aplomb/logiciel-suivi-chantier/" class="fp-other"><span class="fp-other-n">04</span>Logiciel de suivi de chantier<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/aplomb/avis-google-artisan/" class="fp-other"><span class="fp-other-n">05</span>Avis Google pour artisans<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/aplomb/pv-reception-travaux/" class="fp-other"><span class="fp-other-n">06</span>PV de réception de travaux<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/aplomb/gestion-administrative-btp/" class="fp-other"><span class="fp-other-n">07</span>Gestion administrative BTP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/aplomb/modules/" class="fp-other fp-other-all">Tous les modules<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<CtaBanner sujet="une réceptionniste IA" />
+<Footer />
+
+</div>
+</Base>

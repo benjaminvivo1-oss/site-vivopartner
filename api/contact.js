@@ -1,5 +1,5 @@
 /**
- * Fonction serverless Vercel : réception des demandes d'audit (formulaires de l'accueil et de /contact/).
+ * Fonction serverless Vercel : réception des demandes de diagnostic gratuit et de module sur mesure (formulaires du site).
  *
  * - refuse les envois faits depuis un autre site (en-tête Origin) ;
  * - valide les champs (mêmes règles que le formulaire) ;
@@ -33,7 +33,7 @@ const acks = new Map();
 // Même règle que src/scripts/contact.ts : une seule « @ », pas d'espace ni de caractère de liste d'adresses.
 export const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:".]{2,}$/;
 // Services demandés : fixé sur une page de service, cases à cocher sur /contact/ (liste fermée : rien d'autre n'est repris).
-const SERVICES = ['Aplomb', 'Réceptionniste IA', 'Visibilité'];
+const SERVICES = ['Aplomb', 'Réceptionniste IA', 'Module sur mesure'];
 const LINK_RE = /https?:\/\/|www\.|[<>]/i;
 
 // Texte libre (message) : retours à la ligne conservés, autres caractères de contrôle retirés.
@@ -179,7 +179,7 @@ function reply(req, res, status, json, message) {
   return res
     .status(status)
     .send(
-      `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Demande d’audit — Vivo Partner</title><body style="margin:0;padding:48px 20px;background:#0B2F6B;color:#F8FAFC;font:16px/1.6 system-ui,sans-serif"><main style="max-width:560px;margin:0 auto"><p>${message}</p><p><a style="color:#F58220" href="/contact/">Retour au site</a></p></main></body></html>`,
+      `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Demande de diagnostic — Vivo Partner</title><body style="margin:0;padding:48px 20px;background:#0B2F6B;color:#F8FAFC;font:16px/1.6 system-ui,sans-serif"><main style="max-width:560px;margin:0 auto"><p>${message}</p><p><a style="color:#F58220" href="/contact/">Retour au site</a></p></main></body></html>`,
     );
 }
 
@@ -199,7 +199,7 @@ export default async function handler(req, res) {
 
   const { data, errors } = validate(readBody(req));
   // Champ piège rempli : réponse positive, rien n'est envoyé.
-  const thanks = `Demande reçue, merci. Benjamin vous rappelle sous 24h ouvrées pour caler le créneau de votre audit.`;
+  const thanks = `Demande reçue, merci. Benjamin vous rappelle très vite pour convenir du créneau de votre diagnostic gratuit.`;
   if (data.site_web) return reply(req, res, 200, { ok: true }, thanks);
   if (Object.keys(errors).length)
     return reply(req, res, 400, { ok: false, errors }, Object.values(errors).map(escapeHtml).join('<br>'));
@@ -225,7 +225,7 @@ export default async function handler(req, res) {
   const html = `<table cellpadding="6">${rows
     .map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${escapeHtml(v)}</td></tr>`)
     .join('')}</table><p style="white-space:pre-line">${escapeHtml(data.message || '(pas de message)')}</p>`;
-  const subject = `Demande d’audit${data.service ? ` (${data.service})` : ''} — ${data.nom}${data.entreprise ? ` (${data.entreprise})` : ''}`;
+  const subject = `Demande de diagnostic${data.service ? ` (${data.service})` : ''} — ${data.nom}${data.entreprise ? ` (${data.entreprise})` : ''}`;
 
   try {
     await sendMail(apiKey, { from, to, subject, text, html, ...(data.email ? { replyTo: data.email } : {}) });
@@ -243,8 +243,8 @@ export default async function handler(req, res) {
         from,
         to: data.email,
         replyTo: to,
-        subject: 'Votre demande d’audit gratuit — Vivo Partner',
-        text: `Bonjour${name ? ` ${name}` : ''},\n\nMerci pour votre demande d’audit gratuit. Je vous rappelle sous 24h ouvrées pour caler un créneau de 30 minutes en visio.\n\nÀ très vite,\nBenjamin Vivo\nVivo Partner — ${PHONE}`,
+        subject: 'Votre demande de diagnostic gratuit — Vivo Partner',
+        text: `Bonjour${name ? ` ${name}` : ''},\n\nMerci pour votre demande. Je vous rappelle très vite pour convenir d’un créneau de 30 minutes, sur place dans l’Aude ou en visio.\n\nÀ très vite,\nBenjamin Vivo\nVivo Partner — ${PHONE}`,
       });
     } catch (err) {
       console.error('Formulaire : échec de l’accusé de réception', err);

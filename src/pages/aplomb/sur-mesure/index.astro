@@ -1,0 +1,232 @@
+---
+// Fichier généré par tools/convert.mjs depuis la maquette : ne pas modifier à la main.
+import Header from "../../../components/Header.astro";
+import Scene from "../../../components/gen/Scene.astro";
+import Footer from "../../../components/gen/Footer.astro";
+import Base from "../../../layouts/Base.astro";
+const __props = { ...{}, ...Astro.props };
+class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState() {} }
+class Component extends DCLogic {
+  // Trait orange en vague qui relie les étapes 1 → 4 de gauche à droite.
+  // Il se dessine au défilement et fait apparaître chaque carte quand il l'atteint.
+  componentDidMount() {
+    var self = this;
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var find = function (id) {
+      var el = document.getElementById(id);
+      if (el) return el;
+      var roots = [document];
+      while (roots.length) {
+        var all = roots.pop().querySelectorAll("*");
+        for (var i = 0; i < all.length; i++) {
+          var sr = all[i].shadowRoot;
+          if (!sr) continue;
+          var f = sr.querySelector("#" + id);
+          if (f) return f;
+          roots.push(sr);
+        }
+      }
+      return null;
+    };
+    var tries = 0;
+    var setup = function () {
+      var wrap = find("sm-wrap");
+      if (!wrap) { if (tries++ < 40) self.t0 = setTimeout(setup, 150); return; }
+      var nums = wrap.querySelectorAll(".sm-num");
+      var steps = wrap.querySelectorAll(".sm-step");
+      var paths = wrap.querySelectorAll(".rc-line path");
+      if (nums.length < 2 || !paths.length) return;
+      var geo = null;
+      var measure = function () {
+        var w = wrap.getBoundingClientRect();
+        var pts = [];
+        for (var i = 0; i < nums.length; i++) {
+          var r = nums[i].getBoundingClientRect();
+          pts.push({ x: r.left + r.width / 2 - w.left, y: r.top + r.height / 2 - w.top });
+        }
+        var d = "M" + pts[0].x + " " + pts[0].y;
+        for (var j = 1; j < pts.length; j++) {
+          var a = pts[j - 1], b = pts[j];
+          var horiz = Math.abs(b.x - a.x) > Math.abs(b.y - a.y);
+          if (horiz) { var mx = (a.x + b.x) / 2; d += " C" + mx + " " + a.y + " " + mx + " " + b.y + " " + b.x + " " + b.y; }
+          else { var my = (a.y + b.y) / 2; d += " C" + a.x + " " + my + " " + b.x + " " + my + " " + b.x + " " + b.y; }
+        }
+        for (var k = 0; k < paths.length; k++) paths[k].setAttribute("d", d);
+        var len = paths[0].getTotalLength();
+        for (var q = 0; q < paths.length; q++) paths[q].style.strokeDasharray = len;
+        // position de chaque chiffre le long du trait (en fraction de la longueur)
+        var at = [0];
+        var acc = 0, prev = paths[0].getPointAtLength(0), N = 200, idx = 1;
+        for (var s = 1; s <= N && idx < pts.length; s++) {
+          var p = paths[0].getPointAtLength(len * s / N);
+          if (Math.hypot(p.x - pts[idx].x, p.y - pts[idx].y) < 14) { at.push(s / N); idx++; }
+          prev = p;
+        }
+        while (at.length < pts.length) at.push(at.length / (pts.length - 1));
+        geo = { len: len, at: at };
+      };
+      var update = function () {
+        if (!geo) measure();
+        var w = wrap.getBoundingClientRect();
+        var vh = window.innerHeight;
+        // 0 quand le haut du bloc arrive aux 3/4 de l'écran, 1 quand le bloc est bien remonté
+        var p = reduce ? 1 : (vh * 0.78 - w.top) / Math.max(1, w.height * 0.9);
+        p = Math.max(0, Math.min(1, p));
+        for (var i = 0; i < steps.length; i++) steps[i].classList.toggle("is-in", reduce || p >= geo.at[i] - 0.02 || (i === 0 && p > 0));
+        for (var k = 0; k < paths.length; k++) paths[k].style.strokeDashoffset = geo.len * (1 - p);
+      };
+      if (!reduce) wrap.classList.add("sm-anim");
+      update();
+      self.onScroll = function () {
+        if (self.raf) return;
+        self.raf = requestAnimationFrame(function () { self.raf = 0; update(); });
+      };
+      self.onResize = function () { geo = null; self.onScroll(); };
+      window.addEventListener("scroll", self.onScroll, { passive: true, capture: true });
+      window.addEventListener("resize", self.onResize);
+      self.tick = setInterval(function () {
+        if (!reduce && !wrap.classList.contains("sm-anim")) wrap.classList.add("sm-anim");
+        geo = null;
+        update();
+      }, 500);
+    };
+    setup();
+  }
+  componentWillUnmount() {
+    clearTimeout(this.t0);
+    clearInterval(this.tick);
+    if (this.onScroll) {
+      window.removeEventListener("scroll", this.onScroll, { capture: true });
+      window.removeEventListener("resize", this.onResize);
+    }
+  }
+  renderVals() { return {}; }
+}
+const v = new Component(__props).renderVals() || {};
+---
+<Base route="/aplomb/sur-mesure/" page="SurMesure">
+<div class="site" style="font-family: 'Inter', system-ui, sans-serif; color: #101828">
+
+<Header active="mesure" />
+
+<!-- HERO -->
+<section id="contenu" class="hero">
+  <div class="hero-bg"><Scene fade={true} variant="mesure" /></div>
+  <div class="hero-in wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 5vw, 72px); padding-block: clamp(44px, 6vw, 80px)">
+    <div style="flex: 1 1 440px; min-width: 0">
+      <p class="eyebrow">SUR MESURE · CARCASSONNE · FRANCE</p>
+      <h1 class="disp h1">Votre logiciel sur mesure</h1>
+      <p class="serif" style="margin-top: 14px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; color: #C8590C">Une solution unique, pensée pour vous.</p>
+      <p class="lead" style="margin-top: 16px">Vous avez un besoin spécifique ? Vivo Partner développe le module adapté à votre activité. Il s’intègre à votre application Aplomb, et peut ensuite rejoindre notre catalogue.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px">
+        <a href="#proposer" class="btn btn-or">Proposer mon module
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href="#processus" class="btn btn-out">Voir le processus</a>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section id="processus" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Comment ça marche ?</p>
+    <h2 class="disp h2" style="max-width: 20ch">Une mise en place simple et accompagnée</h2>
+    <p class="lead">De l’échange au déploiement, nous vous accompagnons à chaque étape, sur place à Carcassonne et dans l’Aude ou à distance partout en France.&nbsp;</p>
+    <div id="sm-wrap" class="sm-wrap">
+    <svg class="rc-line" aria-hidden="true"><path class="rc-line-shadow" d=""></path><path class="rc-line-path" d=""></path></svg>
+    <ol class="sm-steps">
+      <li class="card sm-step">
+        <span class="sm-num">1</span>
+        
+        <h3 class="disp h3">Échange et diagnostic</h3>
+        <p style="color: #42526B">On vous écoute : votre activité, vos outils actuels, et tout ce qui vous fait perdre du temps.</p>
+        <p class="sm-get"><strong>Vous obtenez :</strong> la liste claire de vos besoins prioritaires.</p>
+      </li>
+      <li class="card sm-step">
+        <span class="sm-num">2</span>
+        
+        <h3 class="disp h3">Conception</h3>
+        <p style="color: #42526B">On définit ensemble les modules à activer et ceux à créer, avec vos documents et votre vocabulaire.</p>
+        <p class="sm-get"><strong>Vous obtenez :</strong> une proposition claire, chiffrée, sans surprise.</p>
+      </li>
+      <li class="card sm-step">
+        <span class="sm-num">3</span>
+        
+        <h3 class="disp h3">Développement</h3>
+        <p style="color: #42526B">On construit votre application, on reprend vos données (clients, devis, prix) et on vous forme, vous et vos équipes.</p>
+        <p class="sm-get"><strong>Vous obtenez :</strong> votre application, prête à l’emploi.</p>
+      </li>
+      <li class="card sm-step">
+        <span class="sm-num sm-num-or">4</span>
+        
+        <h3 class="disp h3">Évolution</h3>
+        <p style="color: #42526B">Votre entreprise grandit, Aplomb aussi : nouveaux modules, ajustements, accompagnement au quotidien.</p>
+        <p class="sm-get"><strong>Vous obtenez :</strong> un outil qui reste à votre mesure.</p>
+      </li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPLES -->
+
+
+<!-- FORMULAIRE -->
+<section id="proposer" class="sec" style="background: #E3E9F5">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px)">
+    <div style="flex: 1 1 340px; min-width: 0">
+      <p class="eyebrow" style="color: #0B2F6B">Proposer mon module</p>
+      <h2 class="disp h2">Décrivez-nous votre besoin</h2>
+      <p class="lead">Pas besoin d’un cahier des charges : expliquez simplement ce qui vous manque aujourd’hui. On revient vers vous pour en parler.</p>
+      <figure class="sm-photo">
+        <img src="/images/logiciel-btp-sur-mesure-conception.jpg" alt="Un artisan et un conseiller Vivo Partner définissent ensemble un module sur mesure autour d’un plan et d’un ordinateur" width="1280" height="960" loading="lazy">
+      </figure>
+    </div>
+    <form class="card cb-form" style="flex: 1.5 1 520px" aria-labelledby="sm-title" autocomplete="on">
+      <div>
+        <h3 id="sm-title" class="disp cb-title">Votre module sur mesure</h3>
+        <p class="cb-sub">Les champs marqués d’un <span class="req-star">*</span> sont obligatoires.</p>
+      </div>
+      <div class="cb-grid">
+        <label class="fld" for="sm-prenom"><span class="fld-l">Prénom <span class="req-star" aria-hidden="true">*</span></span>
+          <input id="sm-prenom" name="prenom" type="text" autocomplete="given-name" autocapitalize="words" required>
+        </label>
+        <label class="fld" for="sm-nom"><span class="fld-l">Nom <span class="req-star" aria-hidden="true">*</span></span>
+          <input id="sm-nom" name="nom" type="text" autocomplete="family-name" autocapitalize="words" required>
+        </label>
+        <label class="fld" for="sm-metier"><span class="fld-l">Métier</span>
+          <input id="sm-metier" name="metier" type="text" autocomplete="organization-title" placeholder="Plombier, électricien, maçon…">
+        </label>
+        <label class="fld" for="sm-ent"><span class="fld-l">Entreprise</span>
+          <input id="sm-ent" name="entreprise" type="text" autocomplete="organization">
+        </label>
+        <label class="fld" for="sm-tel"><span class="fld-l">Téléphone <span class="req-star" aria-hidden="true">*</span></span>
+          <input id="sm-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <label class="fld" for="sm-mail"><span class="fld-l">E-mail <span class="req-star" aria-hidden="true">*</span></span>
+          <input id="sm-mail" name="email" type="email" autocomplete="email" inputmode="email" required>
+        </label>
+        <label class="fld cb-full" for="sm-besoin"><span class="fld-l">Le module dont vous avez besoin <span class="req-star" aria-hidden="true">*</span></span>
+          <textarea id="sm-besoin" name="besoin" rows="4" autocomplete="off" placeholder="Par exemple : suivre la location de nos engins sur les chantiers…" required></textarea>
+        </label>
+        <label class="fld cb-full" for="sm-auj"><span class="fld-l">Comment faites-vous aujourd’hui ?</span>
+          <textarea id="sm-auj" name="aujourdhui" rows="3" autocomplete="off" placeholder="Un tableur, un carnet, un autre logiciel…"></textarea>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-or cb-send">Envoyer ma proposition
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <p class="cb-note">Vos informations ne servent qu’à étudier votre besoin et à vous recontacter. Elles ne sont ni revendues ni partagées. <a href="/confidentialite/">Politique de confidentialité</a></p>
+    </form>
+  </div>
+</section>
+
+<Footer />
+
+</div>
+</Base>

@@ -1,0 +1,35 @@
+---
+// Gabarit commun : balises <head> (SEO), polices hébergées sur le site, styles et scripts.
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/source-serif-4/latin-700.css";
+import "../styles/aplomb.css";
+import "../styles/site.css";
+import heads from "../data/heads.json";
+import pages from "../data/pages.json";
+
+const { route, head: customHead } = Astro.props;
+const head = customHead || heads[route] || `<title>${pages[route]?.title ?? "Vivo Partner"}</title>`;
+// Mesure d'audience Plausible (sans cookie), comme sur l'ancien site : active seulement si
+// PUBLIC_PLAUSIBLE_DOMAIN est renseignée dans les variables d'environnement de Vercel.
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || "https://plausible.io/js/script.js";
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <Fragment set:html={heads.common} />
+  <Fragment set:html={head} />
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  {plausibleDomain && <script is:inline defer data-domain={plausibleDomain} src={plausibleSrc}></script>}
+</head>
+<body>
+  <slot />
+  <script src="../scripts/site.js"></script>
+</body>
+</html>

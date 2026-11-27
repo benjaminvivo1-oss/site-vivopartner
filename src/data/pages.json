@@ -1,0 +1,62 @@
+{
+  "/": {
+    "file": "Main",
+    "title": "Aplomb · Logiciel de gestion BTP sur mesure à Carcassonne (Aude) | Vivo Partner"
+  },
+  "/aplomb/modules/": {
+    "file": "Modules",
+    "title": "Modules de gestion BTP : devis, facturation, chantier | Aplomb Carcassonne"
+  },
+  "/aplomb/logiciel-devis-btp/": {
+    "file": "FamilleDevis",
+    "title": "Logiciel de devis BTP et application de devis pour artisans | Aplomb"
+  },
+  "/aplomb/logiciel-facturation-btp/": {
+    "file": "FamilleFacturation",
+    "title": "Logiciel de facturation BTP et facture électronique | Aplomb"
+  },
+  "/aplomb/logiciel-suivi-chantier/": {
+    "file": "FamilleChantier",
+    "title": "Logiciel de suivi de chantier BTP : planning et pointage | Aplomb"
+  },
+  "/aplomb/avis-google-artisan/": {
+    "file": "FamilleReputation",
+    "title": "Avis Google pour artisans : demande d’avis automatique | Aplomb"
+  },
+  "/aplomb/pv-reception-travaux/": {
+    "file": "FamilleSAV",
+    "title": "PV de réception de travaux et levée des réserves | Aplomb"
+  },
+  "/aplomb/gestion-administrative-btp/": {
+    "file": "FamilleAdministratif",
+    "title": "Gestion administrative BTP : attestations et décennale | Aplomb"
+  },
+  "/receptionniste-ia/": {
+    "file": "Receptionniste",
+    "title": "Réceptionniste IA pour artisans du BTP et secrétariat téléphonique IA | Aplomb"
+  },
+  "/aplomb/sur-mesure/": {
+    "file": "SurMesure",
+    "title": "Développement de logiciel BTP sur mesure à Carcassonne | Vivo Partner"
+  },
+  "/a-propos/": {
+    "file": "APropos",
+    "title": "Vivo Partner, partenaire digital du BTP à Carcassonne (Aude) | À propos"
+  },
+  "/contact/": {
+    "file": "Contact",
+    "title": "Diagnostic gratuit et contact Aplomb · Vivo Partner Carcassonne · 06 40 20 22 46"
+  },
+  "/faq/": {
+    "file": "FAQ",
+    "title": "FAQ Aplomb : logiciel de gestion BTP, réceptionniste IA, facture électronique | Vivo Partner Carcassonne"
+  },
+  "/mentions-legales/": {
+    "file": "MentionsLegales",
+    "title": "Mentions légales | Aplomb · Vivo Partner"
+  },
+  "/confidentialite/": {
+    "file": "Confidentialite",
+    "title": "Politique de confidentialité | Aplomb · Vivo Partner"
+  }
+}

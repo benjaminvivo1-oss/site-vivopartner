@@ -1,25 +1,17 @@
-# robots.txt — vivopartner.com
 User-agent: *
 Allow: /
 
-# Moteurs d'IA et assistants (citation dans les réponses)
+# Moteurs d'IA : autorisés à lire le site pour citer Aplomb dans leurs réponses
 User-agent: GPTBot
 Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: OAI-SearchBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
+
 User-agent: ClaudeBot
 Allow: /
-User-agent: Claude-SearchBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
-User-agent: Bingbot
-Allow: /
-User-agent: Applebot
+
+User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://vivopartner.com/sitemap.xml
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://vivopartner.com/sitemap-index.xml

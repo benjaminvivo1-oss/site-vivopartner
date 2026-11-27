@@ -1,0 +1,22 @@
+/* Compléments propres au vrai site (le reste vient de aplomb.css, repris de la maquette) */
+@font-face{font-family:'Satoshi';src:url(/fonts/Satoshi-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Satoshi';src:url(/fonts/Satoshi-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Satoshi';src:url(/fonts/Satoshi-Black.woff2) format('woff2');font-weight:900;font-display:swap}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#F6F8FB}
+/* blocs affichés ou masqués par la recherche (modules, FAQ) */
+.if-wrap{display:contents}
+.if-wrap[hidden],.fam-item[hidden],.fam-block[hidden],.faq-group[hidden],.faq details[hidden]{display:none !important}
+/* menu mobile */
+.hdr-mnav[hidden]{display:none !important}
+.hdr-burger svg[hidden]{display:none}
+/* envoi des formulaires */
+.cb-hp{position:absolute !important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cb-status{margin:0;font-size:15px;line-height:1.5;font-weight:600}
+.cb-status.is-ok{color:#11532D}
+.cb-status.is-err{color:#9B1C1C}
+.cb-send[disabled]{opacity:.7;cursor:wait}
+.cb-done{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.cb-done strong{font-family:'Satoshi','Inter',sans-serif;font-size:22px;color:#0B2F6B}
+.cb-done p{margin:0;font-size:16px;line-height:1.6;color:#42526B}

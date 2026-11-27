@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-csp",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["C:\\Users\\benjamin\\AppData\\Local\\Temp\\claude\\a71412ba337a2688\\d67c6a70-60a6-4ba0-b9a7-a3919c91d551\\scratchpad\\csp-server.mjs", "C:\\Users\\benjamin\\vivo partner site\\site-actuel"],
+      "port": 4322
+    }
+  ]
+}
