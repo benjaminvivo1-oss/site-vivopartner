@@ -152,7 +152,7 @@ function parse(file) {
 }
 
 // script client : reprend componentDidMount quand il ne dépend pas de l'état du composant.
-// Les animations sont rassemblées dans src/scripts/mounts.gen.js (aucun script écrit dans les pages :
+// Les animations des traits orange sont réécrites dans src/scripts/lines.js (aucun script écrit dans les pages :
 // la politique de sécurité du site, dans vercel.json, n'autorise que les scripts en fichier).
 const mounts = [];
 function mountScript(code, name) {
@@ -210,10 +210,6 @@ for (const [file, route] of Object.entries(ROUTES)) {
   fs.writeFileSync(outFile, fm + `<Base route="${route}" page="${file}">\n${markup}\n${mountScript(p.code, file)}</Base>\n`);
   pagesMeta[route] = { file, title: p.title };
 }
-fs.writeFileSync(
-  path.join(ROOT, "src", "scripts", "mounts.gen.js"),
-  "// Généré par tools/convert.mjs : animations reprises de la maquette (componentDidMount).\nexport const mounts = [\n" + mounts.join(",\n") + "\n];\n"
-);
 fs.mkdirSync(path.join(ROOT, "src", "data"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "src", "data", "pages.json"), JSON.stringify(pagesMeta, null, 2));
 

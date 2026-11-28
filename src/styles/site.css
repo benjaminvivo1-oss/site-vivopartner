@@ -24,7 +24,6 @@ body{margin:0;background:#F6F8FB}
 /* Visuel de l'accueil sur les écrans intermédiaires (portables 1024–1440 px, tablettes) :
    les notifications placées à la main pour un grand écran sortaient de l'écran ou passaient sur le titre. */
 @media (max-width:1499px){
-  .hero-in > .ncard{display:none !important}
   .hero-vis .ncard[style*="right: -121px"]{right:0 !important}
   .hero-vis .phone .chipicon.lbl{left:auto !important;right:14px !important}
 }
@@ -33,4 +32,16 @@ body{margin:0;background:#F6F8FB}
 }
 @media (max-width:900px){
   .hero-vis .ncard[style*="left: -40px"],.hero-vis .chipicon[style*="left: -34px"]{left:0 !important}
+}
+/* notifications du haut de l'accueil ramenées autour de l'écran (sous 1500 px, voir motion.js) */
+.hero-vis > .ncard-in-vis { display: flex !important; }
+.hero-vis > .ncard-a { top: -46px !important; left: auto !important; right: 2% !important; }
+.hero-vis > .ncard-b { top: 44px !important; left: -40px !important; }
+@media (max-width:900px){ .hero-vis > .ncard-b { left: 0 !important; } }
+@media (max-width:760px){ .hero-vis > .ncard-in-vis { display: none !important; } }
+@media (max-width:1100px){
+  .hero-vis{margin-bottom:70px}
+  .hero-vis > .ncard-a { left: 48% !important; right: auto !important; }
+  .hero-vis .ncard[style*="right: -121px"]{ right: 4% !important; top: auto !important; bottom: -86px !important; }
+  .hero-vis .ncard[style*="bottom: 34px"]{ bottom: -40px !important; }
 }

@@ -110,6 +110,23 @@ if (!reduce && countEls.length) {
   countEls.forEach((el) => io2.observe(el));
 }
 
+/* ---------- notifications du haut de l'accueil ---------- */
+// Placées à la main pour un très grand écran : en dessous de 1500 px, on les range autour de l'ordinateur.
+const heroIn = document.querySelector(".hero-in");
+const heroVis = document.querySelector(".hero-vis");
+const outerCards = heroIn ? [...heroIn.querySelectorAll(":scope > .ncard")] : [];
+if (heroVis && outerCards.length) {
+  const mq = window.matchMedia("(max-width: 1499px)");
+  const place = () => outerCards.forEach((c, i) => {
+    const inVis = mq.matches;
+    c.classList.toggle("ncard-in-vis", inVis);
+    c.classList.toggle(i === 0 ? "ncard-a" : "ncard-b", inVis);
+    (inVis ? heroVis : heroIn).append(c);
+  });
+  place();
+  mq.addEventListener("change", place);
+}
+
 /* ---------- léger relief du visuel d'accueil qui suit la souris ---------- */
 const vis = document.querySelector(".hero-vis .laptop");
 if (vis && !reduce && finePointer) {

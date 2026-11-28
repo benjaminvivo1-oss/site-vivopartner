@@ -79,3 +79,27 @@
   .hdr-bar, .hdr-bar .hdr, .side-photo img, .sm-photo img, .photo-band img { transition: none !important; }
   .side-photo:hover img, .sm-photo:hover img, .photo-band:hover img, .fp-mod:hover, .fp-gain-it:hover, .fp-prob li:hover, .fp-met li:hover { transform: none; }
 }
+
+/* ---------- barre de navigation plus fine ---------- */
+.hdr-full { height: 68px; transition: height .3s ease; }
+.hdr { min-height: 68px; }
+.hdr-full .vp-logo { width: 124px; height: 26px; }
+.hdr-full .hdr-sep { height: 22px; }
+.hdr-full .logo-ap { font-size: 18px; }
+.hdr-full .logo-ap svg { width: 26px; height: 18px; }
+.hdr-nav { font-size: 15px; }
+.hdr > .btn-sm { min-height: 40px; padding: 0 16px; font-size: 14.5px; }
+.hdr-burger { width: 40px; height: 40px; }
+.hdr-mnav { max-height: calc(100vh - 68px); }
+.hdr-bar.is-scrolled .hdr, .hdr-bar.is-scrolled .hdr-full { min-height: 58px; height: 58px; }
+
+/* ---------- « Comment ça marche » de l'accueil : étapes qui apparaissent au passage du trait ---------- */
+.flow-anim .proc-step { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.flow-anim .proc-step .proc-dot { transform: translate(-50%, -50%) scale(.4); transition: transform .5s cubic-bezier(.3,1.6,.5,1) .05s; }
+.flow-anim .proc-step.is-in { opacity: 1; transform: none; }
+.flow-anim .proc-step.is-in .proc-dot { transform: translate(-50%, -50%); }
+.rc-line-path, .rc-line-shadow, .proc-line, .proc-shadow { will-change: stroke-dashoffset; }
+@media (prefers-reduced-motion: reduce) {
+  .flow-anim .proc-step, .flow-anim .proc-step .proc-dot { opacity: 1; transform: none; transition: none; }
+  .flow-anim .proc-step .proc-dot { transform: translate(-50%, -50%); }
+}

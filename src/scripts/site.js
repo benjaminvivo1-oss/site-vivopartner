@@ -127,11 +127,8 @@ if (rCalls) {
   [rCalls, rRate, rAvg].forEach((el) => el.addEventListener("input", calc));
 }
 
-/* ---------- animations reprises de la maquette (traits orange des étapes) ---------- */
-import { mounts } from "./mounts.gen.js";
-mounts.forEach((fn) => {
-  try { fn.call({ props: {}, setState() {} }); } catch (e) { console.error(e); }
-});
+/* ---------- traits orange qui relient les étapes ---------- */
+import "./lines.js";
 
 /* ---------- formulaires (diagnostic, contact, module sur mesure) ---------- */
 // Envoyés à api/contact.js (fonction Vercel), qui transmet la demande par e-mail via Brevo.
