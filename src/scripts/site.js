@@ -1,6 +1,8 @@
 // Comportements du site : menu mobile, accordéon et recherche des modules, recherche FAQ,
 // calculateur de la page Réceptionniste et envoi des formulaires.
 
+import "./motion.js";
+
 const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const plural = (n, one, many) => n + " " + (n > 1 ? many : one);
 

@@ -6,12 +6,12 @@ class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState() {
 class Component extends DCLogic {
   renderVals() {
     var photos = {
-      home: ["/images/logiciel-gestion-btp-chantier-carcassonne.jpg", "72% 50%"],
-      modules: ["/images/modules-logiciel-btp-chantier.jpg", "75% 50%"],
-      recep: ["/images/receptionniste-ia-carreleur-chantier.jpg", "80% 45%"],
-      mesure: ["/images/developpement-logiciel-btp-sur-mesure.jpg", "75% 50%"],
-      apropos: ["/images/bureaux-vivo-partner-carcassonne.jpg", "80% 55%"],
-      contact: ["/images/contact-vivo-partner-chantier-carcassonne.jpg", "78% 40%"]
+      home: ["/images/logiciel-gestion-btp-chantier-carcassonne.webp", "72% 50%"],
+      modules: ["/images/modules-logiciel-btp-chantier.webp", "75% 50%"],
+      recep: ["/images/receptionniste-ia-carreleur-chantier.webp", "80% 45%"],
+      mesure: ["/images/developpement-logiciel-btp-sur-mesure.webp", "75% 50%"],
+      apropos: ["/images/bureaux-vivo-partner-carcassonne.webp", "80% 55%"],
+      contact: ["/images/contact-vivo-partner-chantier-carcassonne.webp", "78% 40%"]
     };
     var p = photos[this.props.variant ?? "home"] || photos.home;
     return { fade: this.props.fade ?? true, src: p[0], pos: p[1] };

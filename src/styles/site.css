@@ -20,3 +20,17 @@ body{margin:0;background:#F6F8FB}
 .cb-done{display:flex;flex-direction:column;gap:10px;padding:8px 0}
 .cb-done strong{font-family:'Satoshi','Inter',sans-serif;font-size:22px;color:#0B2F6B}
 .cb-done p{margin:0;font-size:16px;line-height:1.6;color:#42526B}
+
+/* Visuel de l'accueil sur les écrans intermédiaires (portables 1024–1440 px, tablettes) :
+   les notifications placées à la main pour un grand écran sortaient de l'écran ou passaient sur le titre. */
+@media (max-width:1499px){
+  .hero-in > .ncard{display:none !important}
+  .hero-vis .ncard[style*="right: -121px"]{right:0 !important}
+  .hero-vis .phone .chipicon.lbl{left:auto !important;right:14px !important}
+}
+@media (max-width:1100px){
+  .hero-vis{max-width:760px;margin-inline:auto}
+}
+@media (max-width:900px){
+  .hero-vis .ncard[style*="left: -40px"],.hero-vis .chipicon[style*="left: -34px"]{left:0 !important}
+}

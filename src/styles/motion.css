@@ -1,0 +1,81 @@
+/* Animations du site : apparitions au défilement, en-tête, boutons, cartes, photos, transitions de page.
+   Tout est coupé quand le visiteur a demandé moins d'animations (réglage du téléphone ou de l'ordinateur). */
+
+/* transition douce entre les pages (navigateurs récents ; les autres changent de page normalement) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+
+/* « clip » au lieu de « hidden » : coupe les débordements sans empêcher l'en-tête de rester collé en haut */
+.site { overflow-x: clip; }
+
+/* ---------- en-tête collé en haut, qui se compacte au défilement ---------- */
+.hdr-bar { position: sticky; top: 0; z-index: 50; transition: box-shadow .3s ease, background-color .3s ease; }
+.hdr-bar .hdr { transition: min-height .3s ease; }
+.hdr-bar.is-scrolled { background-color: rgba(255,255,255,.9) !important; box-shadow: 0 12px 30px -20px rgba(11,47,107,.5); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+.hdr-bar.is-scrolled .hdr { min-height: 72px; }
+.hdr-nav a { border-bottom-color: transparent !important; background: linear-gradient(#F58220, #F58220) 50% 100% / 0 2px no-repeat; transition: background-size .3s ease, color .2s ease; }
+.hdr-nav a:hover { background-size: 100% 2px; background-image: linear-gradient(#AEB9CF, #AEB9CF); }
+.hdr-nav a.on { background-size: 100% 2px; }
+
+/* barre de lecture orange en haut de page */
+.scroll-progress { position: fixed; inset: 0 auto auto 0; width: 100%; height: 3px; background: linear-gradient(90deg, #F58220, #FBC48E); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; pointer-events: none; }
+
+/* ---------- arrivée des en-têtes de page ---------- */
+@keyframes mIn { from { opacity: 0; transform: translateY(24px); } }
+@keyframes mVis { from { opacity: 0; transform: translateY(34px) scale(.97); } }
+.hero-in > div:first-child > *, .fp-hero-tx > *, .legal-hero .wrap > *, .faq-hero .wrap > * {
+  animation: mIn .8s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-in > div:first-child > :nth-child(2), .fp-hero-tx > :nth-child(2), .legal-hero .wrap > :nth-child(2), .faq-hero .wrap > :nth-child(2) { animation-delay: .08s; }
+.hero-in > div:first-child > :nth-child(3), .fp-hero-tx > :nth-child(3), .legal-hero .wrap > :nth-child(3), .faq-hero .wrap > :nth-child(3) { animation-delay: .16s; }
+.hero-in > div:first-child > :nth-child(4), .fp-hero-tx > :nth-child(4), .legal-hero .wrap > :nth-child(4), .faq-hero .wrap > :nth-child(4) { animation-delay: .24s; }
+.hero-in > div:first-child > :nth-child(5), .fp-hero-tx > :nth-child(5), .faq-hero .wrap > :nth-child(5) { animation-delay: .32s; }
+.hero-in > div:first-child > :nth-child(n+6), .fp-hero-tx > :nth-child(n+6) { animation-delay: .4s; }
+.hero-vis, .fp-mock { animation: mVis 1s .2s cubic-bezier(.2,.7,.2,1) both; }
+.hero-bg img { will-change: transform; }
+
+/* ---------- apparitions au défilement (classes posées par src/scripts/motion.js) ---------- */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rv-d, 0s); }
+.rv.rv-left { transform: translateX(-32px); }
+.rv.rv-right { transform: translateX(32px); }
+.rv.rv-pop { transform: scale(.9); }
+.rv.rv-img { transform: scale(1.06); clip-path: inset(10% 6% 10% 6% round 24px); transition-property: opacity, transform, clip-path; transition-duration: .9s; }
+.rv.is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 0); }
+
+/* ---------- boutons ---------- */
+.btn svg { transition: transform .25s ease; }
+.btn:hover svg { transform: translateX(4px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-or { position: relative; overflow: hidden; }
+.btn-or::after { content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); transition: left .7s ease; pointer-events: none; }
+.btn-or:hover::after { left: 130%; }
+
+/* ---------- cartes : léger relief et halo orange qui suit la souris ---------- */
+.card.glow { background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(245,130,32,.10), transparent 45%); }
+.fp-mod, .fp-prob li, .fp-gain-it, .fp-cmp-col, .benefit, .fam-item { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.fp-mod:hover, .fp-gain-it:hover { transform: translateY(-4px); box-shadow: 0 26px 48px -30px rgba(11,47,107,.5); }
+.fp-prob li:hover { transform: translateX(4px); border-color: #F3C7A2; }
+.fp-met li { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+.fp-met li:hover { transform: translateY(-2px); background: #0B2F6B; color: #fff; }
+.side-photo img, .sm-photo img, .photo-band img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.side-photo:hover img, .sm-photo:hover img, .photo-band:hover img { transform: scale(1.04); }
+
+/* ---------- questions : la réponse glisse en s'ouvrant ---------- */
+@keyframes faqIn { from { opacity: 0; transform: translateY(-8px); } }
+.faq details[open] > :not(summary) { animation: faqIn .35s ease both; }
+.faq summary::after { transition: transform .3s ease; }
+.faq details[open] summary::after { transform: rotate(180deg); }
+
+/* ---------- chiffres qui défilent ---------- */
+.count-up { font-variant-numeric: tabular-nums; }
+
+/* ---------- moins d'animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .hero-in > div:first-child > *, .fp-hero-tx > *, .legal-hero .wrap > *, .faq-hero .wrap > *, .hero-vis, .fp-mock,
+  .faq details[open] > :not(summary) { animation: none !important; }
+  .rv, .rv.is-in { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .btn-or::after { display: none; }
+  .hdr-bar, .hdr-bar .hdr, .side-photo img, .sm-photo img, .photo-band img { transition: none !important; }
+  .side-photo:hover img, .sm-photo:hover img, .photo-band:hover img, .fp-mod:hover, .fp-gain-it:hover, .fp-prob li:hover, .fp-met li:hover { transform: none; }
+}

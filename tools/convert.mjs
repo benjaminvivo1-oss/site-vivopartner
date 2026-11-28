@@ -198,7 +198,10 @@ const pagesMeta = {};
 for (const [file, route] of Object.entries(ROUTES)) {
   const p = parse(file);
   const used = new Set();
-  const markup = convertMarkup(p.body, file, used);
+  // zone principale de la page (repère <main> pour l'accessibilité et le SEO)
+  const markup = convertMarkup(p.body, file, used)
+    .replace(/(<Header [^>]*\/>)/, "$1\n<main>")
+    .replace(/(\n?<Footer[^>]*\/>)/, "\n</main>$1");
   const depth = route.split("/").filter(Boolean).length;
   const outFile = route === "/" ? path.join(OUT_PAGES, "index.astro") : path.join(OUT_PAGES, ...route.split("/").filter(Boolean), "index.astro");
   const base = "../".repeat(depth + 1);
