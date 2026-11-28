@@ -1,6 +1,9 @@
 // Traits orange qui relient les étapes (Réceptionniste IA, Sur-mesure, « Comment ça marche » de l'accueil).
-// Le trait suit le défilement, avec un peu d'avance sur le regard, en douceur (il glisse vers sa cible
-// au lieu de sauter) ; chaque étape apparaît quand le trait l'atteint. Remonter la page fait reculer le trait.
+// Schéma de haut en bas : le trait suit le défilement, avec un peu d'avance sur le regard, en douceur
+// (il glisse vers sa cible au lieu de sauter) ; remonter la page fait reculer le trait.
+// Schéma de gauche à droite : le défilement ne le pilote pas (la page descendrait avant la fin) ;
+// dès qu'il est à l'écran, le trait se dessine tout seul de gauche à droite, une seule fois.
+// Dans les deux cas, chaque étape apparaît quand le trait l'atteint.
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LEAD = 0.72; // pointe du trait aux 72 % de la hauteur de l'écran : un peu en avance sur la lecture
@@ -36,7 +39,7 @@ function center(el, wrap) {
 
 function flow({ wrap, paths, markers, items, revealDelay = [], drawPath = null, animClass, point = center }) {
   if (!wrap || !paths.length || markers.length < 2) return;
-  let geo = null, current = 0, target = 0, running = false, visible = false;
+  let geo = null, current = 0, target = 0, running = false, visible = false, played = false, playing = false;
 
   const measure = () => {
     const ref = wrap.getBoundingClientRect();
@@ -96,8 +99,9 @@ function flow({ wrap, paths, markers, items, revealDelay = [], drawPath = null, 
     });
   };
 
+  // haut en bas : le trait suit le défilement
   const tick = () => {
-    if (!geo) { running = false; return; }
+    if (!geo || !geo.byLine) { running = false; return; }
     computeTarget();
     const diff = target - current;
     // glisse vers la cible : rapide quand l'écart est grand, doux à l'arrivée
@@ -106,7 +110,32 @@ function flow({ wrap, paths, markers, items, revealDelay = [], drawPath = null, 
     if (visible || Math.abs(target - current) > 0.0015) requestAnimationFrame(tick);
     else running = false;
   };
-  const start = () => { if (!running && geo) { running = true; requestAnimationFrame(tick); } };
+
+  // gauche à droite : le trait se dessine tout seul, de la première à la dernière étape
+  const play = () => {
+    playing = true;
+    const from = current, t0 = performance.now(), dur = 500 + 450 * markers.length;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; // départ et arrivée en douceur
+      current = from + (1 - from) * e;
+      if (geo) paint();
+      if (p < 1) requestAnimationFrame(step);
+      else { playing = false; played = true; }
+    };
+    requestAnimationFrame(step);
+  };
+
+  const start = () => {
+    if (!geo) return;
+    if (geo.byLine) {
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    } else if (!played && !playing) {
+      // lancé quand le schéma est bien entré à l'écran
+      const r = wrap.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.top < vh * 0.7 && r.bottom > vh * 0.25) play();
+    }
+  };
 
   measure();
   if (!geo) return; // trait masqué (petits écrans) : les étapes restent affichées normalement
@@ -117,11 +146,13 @@ function flow({ wrap, paths, markers, items, revealDelay = [], drawPath = null, 
   }
   wrap.classList.add(animClass);
   revealDelay.forEach(([sel, delay]) => wrap.querySelectorAll(sel).forEach((el) => (el.style.transitionDelay = delay)));
-  computeTarget(); current = Math.min(target, current); paint();
+  if (geo.byLine) { computeTarget(); current = Math.min(target, current); }
+  paint();
+  start();
 
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) start(); }, { rootMargin: "30% 0px 30% 0px" }).observe(wrap);
   window.addEventListener("scroll", start, { passive: true });
-  const remeasure = () => { measure(); start(); };
+  const remeasure = () => { measure(); if (geo) { paint(); start(); } };
   window.addEventListener("resize", remeasure);
   if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(wrap);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
